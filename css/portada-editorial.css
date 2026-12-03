@@ -1,0 +1,409 @@
+/* Públic i Prestigi — experiment editorial de portada, CA/ES.
+   Únicament afecta la pàgina d'inici. Els estils globals no es modifiquen. */
+
+body.pag-inici .contingut {
+  max-width: var(--amplada-max);
+  padding: 0 clamp(24px, 3.3vw, 40px);
+}
+
+.inici-portada .inici-hero-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  align-items: center;
+  column-gap: clamp(36px, 4.3vw, 60px);
+  padding: 56px 0 44px;
+}
+
+.inici-portada .inici-landing-presentacio {
+  max-width: 540px;
+  margin: 0;
+  padding-bottom: 16px;
+  text-align: left;
+}
+
+.inici-portada .inici-antetitol {
+  max-width: 510px;
+  margin: 0 0 20px !important;
+  text-align: left;
+  line-height: 1.7;
+}
+
+.inici-portada .inici-definicio {
+  margin: 23px 0 0;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+.inici-portada .inici-substack {
+  min-width: 0;
+  padding: 0;
+  display: block;
+}
+
+.inici-portada .inici-substack-foto {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border-radius: 3px;
+}
+
+.inici-portada .inici-substack-peu {
+  min-height: 28px;
+  padding: 14px 0 0;
+}
+
+.inici-portada .inici-inferior {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inici-portada .inici-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  border: 0;
+}
+
+.inici-portada .inici-part {
+  grid-template-columns: 35px minmax(0, 1fr) 18px;
+  gap: 10px;
+  align-items: start;
+  padding: 20px 0 18px;
+  min-height: 108px;
+  border-top: 1px solid var(--color-linia);
+  border-bottom: 0;
+}
+
+.inici-portada .inici-part-num {
+  padding-top: 3px;
+}
+
+.inici-portada .inici-part-info .nom {
+  font-size: 1.05rem;
+  margin-bottom: 7px;
+}
+
+.inici-portada .inici-part-info .sub {
+  line-height: 1.55;
+}
+
+.inici-portada .inici-part-arrow {
+  padding-top: 2px;
+  color: var(--color-text-suau);
+}
+
+.inici-portada .inici-part:focus-visible {
+  outline: 2px solid var(--color-text-suau);
+  outline-offset: 4px;
+}
+
+.inici-portada .inici-xifres.inici-xifres-landing {
+  max-width: none;
+  margin: 72px auto 0 !important;
+  padding: 48px 0 50px !important;
+  border-top: 1px solid var(--color-linia);
+  border-bottom: 1px solid var(--color-linia);
+}
+
+.inici-portada .inici-prefooter {
+  margin: 0;
+  padding: 62px 0 76px;
+}
+
+.inici-portada .inici-prefooter-novetats {
+  margin-top: 36px;
+}
+
+@media (max-width: 900px) {
+  .inici-portada .inici-hero-editorial {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 35px;
+    padding: 40px 0 34px;
+  }
+  .inici-portada .inici-landing-presentacio {
+    max-width: 680px;
+    padding-bottom: 0;
+  }
+  .inici-portada .inici-antetitol {
+    margin-bottom: 16px !important;
+  }
+  .inici-portada .inici-definicio {
+    max-width: 650px;
+    margin-top: 18px;
+  }
+  .inici-portada .inici-substack-foto {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 420px;
+  }
+  .inici-portada .inici-parts {
+    gap: 22px;
+  }
+  .inici-portada .inici-part {
+    grid-template-columns: 25px minmax(0, 1fr) 14px;
+    gap: 6px;
+    min-height: 110px;
+  }
+  .inici-portada .inici-xifres.inici-xifres-landing {
+    max-width: 650px;
+    margin: 48px auto 0 !important;
+    padding: 38px 0 !important;
+  }
+  .inici-portada .inici-prefooter {
+    padding: 42px 0 54px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.pag-inici .contingut {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .inici-portada .inici-hero-editorial {
+    row-gap: 30px;
+    padding: 32px 0 30px;
+  }
+  .inici-portada .inici-parts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .inici-portada .inici-part {
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+    gap: 9px;
+    min-height: 0;
+    padding: 18px 0 20px;
+  }
+  .inici-portada .inici-part-info .nom {
+    margin-bottom: 4px;
+  }
+  .inici-portada .inici-xifres.inici-xifres-landing {
+    max-width: 440px;
+    margin: 32px auto 0 !important;
+    padding: 32px 2px !important;
+  }
+  .inici-portada .inici-prefooter {
+    padding: 36px 0 52px;
+  }
+}
+
+/* Prova 2: sense la franja de comptadors, reversible i sense tocar les dades. */
+.inici-portada .inici-xifres.inici-xifres-landing {
+  display: none;
+}
+
+/* Segon tram editorial: una entrada als capítols de la Part III. */
+.inici-portada .inici-destacats {
+  margin-top: 64px;
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--color-linia);
+  border-bottom: 1px solid var(--color-linia);
+}
+.inici-portada .inici-destacats-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.inici-portada .inici-destacats-cap h2 {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 600;
+}
+.inici-portada .inici-destacats-cap > a {
+  color: var(--color-text-suau);
+  font-size: .82rem;
+  text-decoration: none;
+}
+.inici-portada .inici-destacats-cap > a:hover { text-decoration: underline; }
+.inici-portada .inici-destacats-graella {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+.inici-portada .inici-destacat-enllac {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.inici-portada .inici-destacat-imatge {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f0efed;
+}
+.inici-portada .inici-destacat-imatge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.inici-portada .inici-destacat h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+.inici-portada .inici-destacat h3 span { color: var(--color-text-suau); font-weight: 400; }
+.inici-portada .inici-destacat-imatge:has(> .inici-novetat-badge) { position:relative; }
+.inici-portada .inici-destacat-imatge > .inici-novetat-badge { position:absolute; top:10px; right:10px; z-index:2; }
+.inici-portada .inici-destacat p {
+  font-size: .82rem;
+  line-height: 1.6;
+  color: var(--color-text-suau);
+  margin: 0;
+}
+.inici-portada .inici-destacat-enllac:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.inici-portada-cataleg .inici-cataleg-part .inici-destacat-enllac:hover h3 { color:var(--part-accent); }
+.inici-portada .inici-destacat-enllac .inici-destacat-imatge { transition: opacity 180ms ease; }
+@media (hover: hover) {
+  .inici-portada .inici-destacat-enllac:hover .inici-destacat-imatge { opacity: .85; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inici-portada .inici-destacat-enllac .inici-destacat-imatge { transition: none; }
+}
+.inici-portada .inici-destacat-enllac:focus-visible { outline: 2px solid var(--color-text-suau); outline-offset: 5px; }
+@media (max-width: 900px) {
+  .inici-portada .inici-destacats { margin-top: 44px; padding-bottom: 36px; }
+}
+@media (max-width: 600px) {
+  .inici-portada .inici-destacats { margin-top: 32px; padding-top: 24px; }
+  .inici-portada .inici-destacats-cap { align-items: flex-start; gap: 12px; }
+  .inici-portada .inici-destacats-cap h2 { font-size: 1.1rem; }
+  .inici-portada .inici-destacats-graella { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+/* Prova comparativa: selecció 3 × 3 i índex complet en una mateixa portada. */
+.inici-portada .inici-destacats-grup + .inici-destacats-grup { margin-top: 48px; }
+.inici-portada .inici-destacats-grup-cap { display:flex; justify-content:space-between; gap:16px; align-items:baseline; margin:0 0 16px; }
+.inici-portada .inici-destacats-grup-cap h3 { font-size:1rem; font-weight:600; margin:0; color:var(--part-accent); }
+.inici-portada .inici-destacats-grup-cap a { font-size:.78rem; color:var(--color-text-suau); text-decoration:none; }
+.inici-portada .inici-destacats-grup-cap a:hover { text-decoration:underline; }
+.inici-portada .inici-miniatura { display:flex; align-items:center; justify-content:center; background:#f1f3f4; }
+.inici-portada .inici-miniatura[style*="#9B2335"] { background:#f5f0f0; }
+.inici-portada .inici-mini-svg { display:block; width:100%; height:100%; font-family:var(--font-principal); }
+.inici-portada .inici-mini-tipus { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; width:100%; height:100%; padding:9%; color:var(--mini-accent); }
+.inici-portada .inici-mini-tipus span { font-size:.72rem; color:var(--color-text-suau); }
+.inici-portada .inici-mini-tipus strong { font-size:clamp(1.65rem,3vw,2.3rem); line-height:1.1; font-weight:600; letter-spacing:-.025em; }
+.inici-portada .inici-mini-tipus small { font-size:.72rem; color:var(--color-text-suau); }
+.inici-portada .inici-mapa { margin-top:64px; padding:0 0 40px; border-bottom:1px solid var(--color-linia); scroll-margin-top:90px; }
+.inici-portada .inici-prova-seleccio { scroll-margin-top:90px; }
+.inici-portada .inici-mapa-graella { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,40px); }
+.inici-portada .inici-mapa-part { border-top:2px solid var(--part-accent); padding-top:17px; min-width:0; }
+.inici-portada .inici-mapa-part h3 { font-size:1.05rem; margin:0 0 18px; font-weight:600; }
+.inici-portada .inici-mapa-part h3 a { display:flex; justify-content:space-between; color:var(--part-accent); text-decoration:none; }
+.inici-portada .inici-mapa-grup + .inici-mapa-grup { margin-top:0; }
+.inici-portada .inici-mapa-grup ul { list-style:none; padding:0; margin:0; }
+.inici-portada .inici-mapa-grup li { border-bottom:0; }
+.inici-portada .inici-mapa-grup li a { display:block; padding:4px 0; font-size:.82rem; line-height:1.45; text-decoration:none; }
+.inici-portada .inici-mapa-grup li a:hover { color:var(--part-accent); text-decoration:underline; }
+.inici-portada .inici-mapa-complement { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; text-align:center; gap:20px; margin-top:32px; font-size:.82rem; }
+@media(max-width:900px){.inici-portada .inici-mapa {margin-top:44px;} .inici-portada .inici-mini-tipus strong {font-size:1.7rem;} }
+@media(max-width:600px){.inici-portada .inici-mapa-graella {grid-template-columns:1fr;gap:32px;} .inici-portada .inici-destacats-grup + .inici-destacats-grup {margin-top:38px;} .inici-portada .inici-mini-tipus strong {font-size:2.1rem;} }
+
+/* Prova de catàleg complet: 35 entrades, agrupades per part. */
+.inici-portada-cataleg .inici-hero-centrat { padding:64px 0 48px; }
+.inici-portada-cataleg .inici-hero-centrat .inici-landing-presentacio { max-width:900px; margin:0 auto; padding:0; text-align:center; }
+.inici-portada-cataleg .inici-hero-centrat .inici-antetitol { max-width:none; margin:0 0 20px!important; text-align:center; }
+.inici-portada-cataleg .inici-hero-centrat .inici-definicio { max-width:770px; margin:22px auto 0; }
+.inici-portada-cataleg .inici-comencar { display:inline-flex; align-items:center; justify-content:center; gap:20px; padding:10px 23px; margin-top:30px; font-size:.87rem; font-weight:500; color:var(--color-text); border:1px solid #c9c9c7; border-radius:4px; text-decoration:none; }
+.inici-portada-cataleg .inici-comencar:hover { border-color:var(--color-text-suau); background:#f4f4f2; }
+.inici-portada-cataleg .inici-cataleg { scroll-margin-top:90px; }
+.inici-portada-cataleg .inici-cataleg-salt { display:flex; justify-content:flex-end; margin:0 0 14px; }
+.inici-portada-cataleg .inici-cataleg-salt a { font-size:.82rem; color:var(--color-text-suau); text-decoration:none; }
+.inici-portada-cataleg .inici-cataleg-part { border-top:2px solid var(--part-accent); padding-top:18px; scroll-margin-top:90px; }
+.inici-portada-cataleg .inici-cataleg-part + .inici-cataleg-part { margin-top:70px; }
+.inici-portada-cataleg .inici-cataleg-cap { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:28px; }
+.inici-portada-cataleg .inici-cataleg-cap h2 { font-size:1.25rem; margin:0; font-weight:600; }
+.inici-portada-cataleg .inici-cataleg-cap h2 a { color:var(--part-accent); text-decoration:none; }
+.inici-portada-cataleg .inici-cataleg-cap p { font-size:.85rem; margin:6px 0 0; color:var(--color-text-suau); }
+.inici-portada-cataleg .inici-cataleg-part-link { color:var(--part-accent); font-size:.82rem; text-decoration:none; white-space:nowrap; }
+.inici-portada-cataleg .inici-cataleg-part-link:hover,.inici-portada-cataleg .inici-cataleg-salt a:hover,.inici-portada-cataleg .inici-cataleg-cap h2 a:hover { text-decoration:underline; }
+.inici-portada-cataleg .inici-destacats-graella { row-gap:36px; }
+.inici-portada-cataleg .inici-destacat h3 { margin:14px 0 6px; }
+.inici-portada-cataleg .inici-mini-part-3 { background:#f1eff5; }
+.inici-portada-cataleg .inici-mini-tipus strong { font-size:clamp(1.4rem,2.5vw,2.05rem); overflow-wrap:anywhere; }
+.inici-portada-cataleg .inici-mapa { margin-top:90px; }
+@media (max-width:900px) {
+ .inici-portada-cataleg .inici-hero-centrat { padding:48px 0 36px; }
+ .inici-portada-cataleg .inici-cataleg-part + .inici-cataleg-part { margin-top:52px; }
+ .inici-portada-cataleg .inici-destacats-graella { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 22px; }
+}
+@media (max-width:600px) {
+ .inici-portada-cataleg .inici-hero-centrat { padding:38px 0 30px; }
+ .inici-portada-cataleg .inici-hero-centrat .inici-definicio { margin-top:18px; }
+ .inici-portada-cataleg .inici-cataleg-cap h2 { font-size:1.13rem; }
+ .inici-portada-cataleg .inici-cataleg-cap { gap:12px; margin-bottom:22px; }
+ .inici-portada-cataleg .inici-destacats-graella { grid-template-columns:1fr; gap:30px; }
+ .inici-portada-cataleg .inici-mini-tipus strong { font-size:1.9rem; }
+ .inici-portada-cataleg .inici-mapa { margin-top:52px; }
+}
+
+/* Retoc editorial: enllaços de presentació i miniatures amb menys soroll. */
+.inici-portada-cataleg .inici-hero-links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:12px 26px;
+  margin-top:29px;
+}
+.inici-portada-cataleg .inici-hero-links a {
+  color:#343434;
+  font-size:.9rem;
+  line-height:1.45;
+  font-weight:400;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:2px;
+}
+.inici-portada-cataleg .inici-hero-links a:hover { color:#000; }
+.inici-portada-cataleg .inici-mini-tipus { gap:10px; padding:11%; }
+.inici-portada-cataleg .inici-mini-tipus strong { line-height:1.15; }
+.inici-portada-cataleg .inici-mini-tipus small { line-height:1.45; }
+.inici-portada-cataleg .inici-mini-film strong { font-size:clamp(1rem,1.65vw,1.4rem); font-style:italic; letter-spacing:-.01em; }
+.inici-portada-cataleg .inici-mini-svg { width:94%; height:94%; }
+.inici-portada-cataleg .inici-prefooter-novetats { margin-top:0; }
+@media(max-width:600px) {
+  .inici-portada-cataleg .inici-mini-film strong {font-size:1.3rem;}
+}
+
+.inici-portada-cataleg .inici-hero-fletxa { display:inline-block; margin-left:3px; text-decoration:none; }
+
+/* Entrades metodològiques: menys pes visual que les xifres de les miniatures. */
+.inici-portada-cataleg .inici-mini-metodologia strong { font-size:1.25rem; font-weight:500; letter-spacing:0; }
+
+/* Prova reversible: preguntes introductòries integrades al catàleg de portada. */
+.inici-portada-cataleg .inici-cataleg-cap {margin-bottom:18px;}
+.inici-portada-cataleg .inici-cataleg-cap p {color:var(--part-accent);}
+.inici-portada-cataleg .inici-cataleg-preguntes {max-width:none;margin:0 0 28px;font-size:.85rem;line-height:1.65;font-weight:400;color:#555;}
+@media(max-width:600px){.inici-portada-cataleg .inici-cataleg-preguntes{margin-bottom:24px;}}
+
+/* Plegat independent de les tres parts del catàleg. */
+.inici-portada-cataleg .inici-cataleg-toggle {display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:36px;height:36px;padding:6px;border:0;background:transparent;color:var(--part-accent);cursor:pointer;flex-shrink:0;}
+.inici-portada-cataleg .inici-cataleg-toggle svg {width:24px;height:24px;transition:transform .15s ease;}
+.inici-portada-cataleg .inici-cataleg-toggle[aria-expanded="false"] svg {transform:rotate(180deg);}
+.inici-portada-cataleg .inici-cataleg-cos[hidden] {display:none!important;}
+.inici-portada-cataleg .inici-cataleg-part.is-collapsed .inici-cataleg-cap {margin-bottom:0;}
+.inici-portada-cataleg .inici-cataleg-part.is-collapsed + .inici-cataleg-part {margin-top:28px;}
+
+/* Jerarquia editorial de les tres parts de la portada. */
+.inici-portada-cataleg .inici-cataleg-part {padding-top:24px;}
+.inici-portada-cataleg .inici-cataleg-part + .inici-cataleg-part {margin-top:82px;}
+.inici-portada-cataleg .inici-cataleg-cap {margin-bottom:24px;}
+.inici-portada-cataleg .inici-cataleg-cap h2 {font-size:1.5rem;line-height:1.25;}
+.inici-portada-cataleg .inici-cataleg-cap p {margin-top:9px;font-weight:600;}
+.inici-portada-cataleg .inici-cataleg-preguntes {margin-bottom:34px;}
+@media(max-width:900px){.inici-portada-cataleg .inici-cataleg-part + .inici-cataleg-part {margin-top:62px;}}
+@media(max-width:600px){.inici-portada-cataleg .inici-cataleg-part {padding-top:20px;} .inici-portada-cataleg .inici-cataleg-cap h2 {font-size:1.35rem;} .inici-portada-cataleg .inici-cataleg-cap {margin-bottom:20px;} .inici-portada-cataleg .inici-cataleg-preguntes {margin-bottom:28px;}}
+.inici-portada-cataleg .inici-cataleg-part.is-collapsed .inici-cataleg-cap {margin-bottom:0;}
+.inici-portada-cataleg .inici-cataleg-part.is-collapsed + .inici-cataleg-part {margin-top:28px;}
+
+/* Escala tipogràfica de miniatures: xifres HTML i SVG proporcionals a la targeta. */
+.inici-portada-cataleg .inici-miniatura {container-type:inline-size;}
+@supports (font-size: 1cqw) {
+  .inici-portada-cataleg .inici-mini-tipus small {font-size:3.525cqw;}
+}

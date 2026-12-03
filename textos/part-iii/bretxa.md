@@ -27,6 +27,6 @@ El gràfic següent compara l’evolució de la ràtio de bretxa (línia negra),
 
 <!-- post-grafic1 -->
 
-Vist així, la bretxa no indica només una menor presència del cinema de festivals a les sales. També es pot llegir com un canvi d'escala, en què la producció creix notablement des dels anys 2000 mentre el mercat de sales es redueix. Una part de la visibilitat, del valor i de l'explotació comercial d'aquest cinema passa ara per altres mercats i finestres, impulsades per internet, la globalització del sector i l'expansió de les plataformes.
+Vist així, la bretxa no indica només una menor presència del cinema de festivals a les sales. També es pot llegir com un canvi d'escala, en què la producció creix notablement des dels anys 2000 mentre el mercat de sales es redueix, intensificant la competència per accedir-hi. Una part de la visibilitat, del valor i de l'explotació comercial d'aquest cinema passa ara per altres mercats i finestres, impulsades per internet, la globalització del sector i l'expansió de les plataformes. La diversificació d'aquestes vies de circulació pot haver contribuït, alhora, al mateix creixement de la producció.
 
 <!-- /post-grafic1 -->

@@ -11,8 +11,8 @@
 <link href="https://publiciprestigi.com/part-i.html" hreflang="x-default" rel="alternate"/>
 <title>I — Públic · Públic i Prestigi</title>
 <link href="css/estil.css" rel="stylesheet"/>
-<link href="css/textos-extra.css" rel="stylesheet"/>
-<link href="css/capcalera-subscripcio.css?v=20261014b" rel="stylesheet"/>
+<link href="css/textos-extra.css?v=20261203treslectures" rel="stylesheet"/>
+<link href="css/capcalera-subscripcio.css?v=20261130peusfoto" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
@@ -59,8 +59,10 @@ body.pip-en-portada .nav-seccions { display: none; }
 @media(max-width:640px){.pip-rankcomp{margin-top:31px}.pip-rankcomp-grafic{overflow-x:auto;-webkit-overflow-scrolling:touch}.pip-rankcomp-grafic svg{min-width:650px}.pip-rankcomp-select{flex-basis:100%;max-width:100%}}
 
 </style>
+<link href="css/article-editorial.css?v=20261130pujar4" rel="stylesheet"/>
+<style id="pip-nav-colors">.navegacio .nav-link:not(.actiu){color:var(--color-text-suau)}.navegacio .nav-link:not(.actiu):hover{color:var(--color-text)}.navegacio .nav-link.actiu[href="part-i.html"]{color:#2a5582;border-bottom-color:#2a5582}.navegacio .nav-link.actiu[href="part-ii.html"]{color:#9B2335;border-bottom-color:#9B2335}.navegacio .nav-link.actiu[href="part-iii.html"]{color:#5a4a8a;border-bottom-color:#5a4a8a}</style>
 </head>
-<body class="amb-sidebar part-i">
+<body class="amb-sidebar part-i pip-editorial">
 <!-- ── Capçalera CA ── -->
 <header class="capcalera capcalera-v2">
 <div class="capcalera-interior">
@@ -87,11 +89,9 @@ body.pip-en-portada .nav-seccions { display: none; }
 </header>
 <nav class="navegacio">
 <div class="navegacio-interior">
-<a class="nav-link" href="/">Inici</a>
 <a class="nav-link actiu" href="part-i.html">I — Públic</a>
 <a class="nav-link" href="part-ii.html">II — Prestigi</a>
 <a class="nav-link" href="part-iii.html">III — Anàlisi</a>
-<a class="nav-link" href="sobre.html">Sobre el projecte</a>
 </div>
 </nav>
 <div class="layout-sidebar">
@@ -125,16 +125,25 @@ body.pip-en-portada .nav-seccions { display: none; }
 <main class="contingut-sidebar">
 <div class="titol-sticky">
 <p class="titol-sticky-sup" id="titol-sup"></p>
-<h1 id="titol-principal"></h1>
+<div class="pip-editorial-titol-fila"><details class="pip-editorial-menu"><summary aria-label="Índex de capítols" title="Índex de capítols"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav class="pip-editorial-menu-panel" aria-label="Índex de la part"><p class="pip-editorial-menu-titol">I — Públic</p><ul><li><a href="#intro" data-editorial-desti="intro">Fonts i eines</a></li>
+<li><a href="#mercat" data-editorial-desti="mercat">Mercat i població</a></li>
+<li><a href="#decades" data-editorial-desti="decades">Resum per dècada</a></li>
+<li><a href="#60s" data-editorial-desti="60s">60s</a></li>
+<li><a href="#70s" data-editorial-desti="70s">70s</a></li>
+<li><a href="#80s" data-editorial-desti="80s">80s</a></li>
+<li><a href="#90s" data-editorial-desti="90s">90s</a></li>
+<li><a href="#2000s" data-editorial-desti="2000s">2000s</a></li>
+<li><a href="#2010s" data-editorial-desti="2010s">2010s</a></li>
+<li><a href="#2020s" data-editorial-desti="2020s">2020s</a></li>
+<li><a href="#espectadors" data-editorial-desti="espectadors">El Top 100 històric</a></li>
+<li><a href="#penetracio" data-editorial-desti="penetracio">Rànquing per penetració</a></li>
+<li><a href="#quota" data-editorial-desti="quota">Rànquing per quota de mercat</a></li>
+<li><a href="#iic" data-editorial-desti="iic">Rànquing per IIC</a></li>
+<li><a href="#directors" data-editorial-desti="directors">Rànquing per directors</a></li></ul><div class="pip-editorial-menu-complement"><a href="notes.html">Notes</a><a href="bibliografia.html">Bibliografia</a></div></nav></details><h1 id="titol-principal"></h1></div>
 </div>
 <!-- MODEL A: només text editorial -->
 <!-- Nova pàgina d’entrada editorial (prova) -->
-<section class="seccio-contingut pip-entrada" id="seccio-portada">
-<div class="pip-entrada-article text-md"><p class="pip-entrada-preguntes">Com han canviat el mercat i els públics? Què revelen les diferents maneres de mesurar l’èxit comercial d’una pel·lícula? Què passa quan les sales ja no expliquen tot l’impacte d’una pel·lícula?</p><p class="pip-entrada-final">Les xifres d’espectadors no són només una magnitud econòmica, també ofereixen una manera de llegir la història cultural i social d’un país.</p></div>
-<div class="pip-entrada-cta">
-<button class="nav-seccio-btn pip-entrada-enllac" data-desti="intro" type="button"><span class="pip-nav-part">PART I</span><span class="pip-nav-titol">Començar →</span></button>
-</div>
-</section>
+
 <div class="seccio-contingut" id="seccio-intro">
 <div class="contingut-text">
 <div class="text-md" data-text="part-i/fonts-i-eines"></div>
@@ -154,33 +163,41 @@ body.pip-en-portada .nav-seccions { display: none; }
 </div>
 <!-- Dècades: div exterior = navegació, div interior "taula-XXs" = on el JS escriu la taula -->
 <div class="seccio-contingut" id="seccio-60s">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="img/soria-vazquez.jpg" alt="Paco Martínez Soria i José Luis López Vázquez" loading="lazy" decoding="async" style="object-position:center 35%"><figcaption>Paco Martínez Soria i José Luis López Vázquez a <i>El turismo es un gran invento</i> (Pedro Lazaga, 1968) [<a href="https://flixole.com/catalogo/directores/peliculas-de-pedro-lazaga/" target="_blank" rel="noopener">FlixOlé</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/decada-60s"></div>
-<div id="taula-60s"></div>
+<div id="taula-60s" class="pip-editorial-taula-decada"></div>
 </div>
 <!-- MODEL B: intro Markdown + taula del JS -->
 <div class="seccio-contingut" id="seccio-70s">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="img/borau-escopeta.jpg" alt="José Luis Borau amb una escopeta" loading="lazy" decoding="async" style="object-position:center 50%"><figcaption>José Luis Borau a <i>Furtivos</i> (José Luis Borau, 1975) [<a href="https://flixole.com/furtivos-inaugura-seccion-klasikoak-san-sebastian/" target="_blank" rel="noopener">FlixOlé</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/decada-70s"></div>
-<div id="taula-70s"></div>
+<div id="taula-70s" class="pip-editorial-taula-decada"></div>
 </div>
 <div class="seccio-contingut" id="seccio-80s">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="img/nervios.jpg" alt="Fotografia promocional de Mujeres al borde de un ataque de nervios" loading="lazy" decoding="async" style="object-position:center 50%"><figcaption><i>Mujeres al borde de un ataque de nervios</i> (Pedro Almodóvar, 1988) [<a href="https://www.20minutos.es/cinemania/noticias/carmen-maura-pedro-almodovar-mujeres-borde-ataque-tiempo-demostrado-equivocaba_6370461_0.html" target="_blank" rel="noopener">Cinemanía</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/decada-80s"></div>
-<div id="taula-80s"></div>
+<div id="taula-80s" class="pip-editorial-taula-decada"></div>
 </div>
 <div class="seccio-contingut" id="seccio-90s">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="img/segura-iglesia.jpg" alt="Santiago Segura i Álex de la Iglesia" loading="lazy" decoding="async" style="object-position:center 20%"><figcaption>Santiago Segura i Álex de la Iglesia, 2012 [<a href="https://www.instagram.com/p/SGCT4gxCgj/" target="_blank" rel="noopener">Instagram d’Álex de la Iglesia</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/decada-90s"></div>
-<div id="taula-90s"></div>
+<div id="taula-90s" class="pip-editorial-taula-decada"></div>
 </div>
 <div class="seccio-contingut" id="seccio-2000s">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="img/amenabar-cuerda.jpg" alt="Tom Cruise, Nicole Kidman, Alejandro Amenábar i José Luis Cuerda" loading="lazy" decoding="async" style="object-position:center 1%"><figcaption>Tom Cruise, Nicole Kidman, Alejandro Amenábar i José Luis Cuerda a la presentació de <i>Los otros</i>, Madrid, 2000 [<a href="https://www.rtve.es/fotogalerias/la-vida-de-jose-luis-cuerda-en-imagenes/210198/junto-tom-cruise-nicole-kidman-alejandro-amenabar-presentacion-otros-pelicula-produjo/1/" target="_blank" rel="noopener">RTVE.es</a> / EFE]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/decada-2000s"></div>
-<div id="taula-2000s"></div>
+<div id="taula-2000s" class="pip-editorial-taula-decada"></div>
 </div>
 <div class="seccio-contingut" id="seccio-2010s">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="img/ocho-apellidos.jpg" alt="Fotografia de grup d’Ocho apellidos vascos" loading="lazy" decoding="async" style="object-position:center 45%"><figcaption>Emilio Martínez Lázaro amb els protagonistes d’<i>Ocho apellidos vascos</i> (2014) [<a href="https://www.mediaset.es/comunicacion/cine/20240313/apellidos-vascos-aniversario-historico-fdf_18_011957334.html" target="_blank" rel="noopener">Mediaset</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/decada-2010s"></div>
-<div id="taula-2010s"></div>
+<div id="taula-2010s" class="pip-editorial-taula-decada"></div>
 </div>
 <div class="seccio-contingut" id="seccio-2020s">
+<!-- Maqueta privada: fotografia Getty Images, pendent de drets de reproducció. No publicar sense autorització o substitució. -->
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="img/cinema-covid.jpg" alt="Butaques de cinema senyalitzades per al distanciament social" loading="lazy" decoding="async" style="object-position:center 50%"><figcaption>Sala de cinema adaptada al distanciament social durant la pandèmia, 2021 [<a href="https://commons.wikimedia.org/wiki/File:A_group_of_armchairs_in_theater_of_modified_to_sit_with_social_distancing_format_due_to_COVID-19_outbreak._(50982647018).jpg" target="_blank" rel="noopener">Nenad Stojkovic</a> / CC BY 2.0]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/decada-2020s"></div>
-<div id="taula-2020s"></div>
+<div id="taula-2020s" class="pip-editorial-taula-decada"></div>
 </div>
 <!-- MODEL C: intro Markdown + taula del JS + comentari Markdown -->
 <div class="seccio-contingut" id="seccio-espectadors">
@@ -214,13 +231,19 @@ body.pip-en-portada .nav-seccions { display: none; }
 <div class="nav-seccions">
 <button class="nav-seccio-btn" id="btn-anterior" onclick="navegarAnterior()"></button>
 <button class="nav-seccio-btn" id="btn-seguent" onclick="navegarSeguent()"></button>
-<button class="pip-nav-pujar" type="button" onclick="document.documentElement.scrollTo({top:0,behavior:'smooth'})">↑ Tornar a dalt</button>
+<nav class="pip-editorial-index" aria-label="Índex de la part">
+
+
+<div class="pip-editorial-fletxes"><a id="pip-editorial-ant" aria-label="Anterior" hidden>←</a><a id="pip-editorial-seg" aria-label="Següent" hidden>→</a></div>
+</nav>
 </div>
 </main>
 </div>
+<button class="pip-complement-pujar" type="button" aria-label="Tornar a dalt" onclick="document.documentElement.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V4 M7 13L16 4L25 13"/></svg></button>
+<div class="pip-sobre-peu" style="text-align:center;padding:0 24px 32px"><a href="sobre.html" style="color:#343434;font-size:.9rem;line-height:1.45;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">Sobre el projecte</a></div>
 <footer class="peu">
 <div class="peu-interior">
-<span>© 2026 Marc Prades · <a href="legal.html">Avís legal</a> · <a href="legal.html#privacitat">Privacitat</a> · <a href="legal.html#propietat">Llicència CC BY-NC 4.0</a> · <a href="legal.html#fotografies">Fotografies</a></span>
+<span>© 2026 Marc Prades · <a href="legal.html">Avís legal</a> · <a href="legal.html#privacitat">Privacitat</a> · <a href="legal.html#propietat">Llicència CC BY-NC 4.0</a></span>
 <span><a href="https://publiciprestigi.substack.com" rel="noopener" target="_blank">publiciprestigi.substack.com</a></span>
 </div>
 </footer>
@@ -259,7 +282,6 @@ body.pip-en-portada .nav-seccions { display: none; }
 </div>
 <script>
     const seccions = [
-      { id: 'portada', titol: 'Part I — Públic', sup: 'Top 100 pel·lícules amb més espectadors a sales de cinema' },
       { id: 'intro',       titol: 'Fonts i eines',                        sup: 'Top 100 pel·lícules amb més espectadors a sales de cinema' },
       { id: 'mercat',      titol: 'Mercat i població',                     sup: 'Top 100 pel·lícules amb més espectadors a sales de cinema' },
       { id: 'decades',     titol: 'Resum per dècada',                     sup: 'Top 100 pel·lícules amb més espectadors a sales de cinema' },
@@ -297,7 +319,7 @@ body.pip-en-portada .nav-seccions { display: none; }
       const btnAnt = document.getElementById('btn-anterior');
       const btnSeg = document.getElementById('btn-seguent');
       const destAnt = prev ? { part:'PART I', titol:(prev.nav || prev.titol), url:null } : null;
-      const destSeg = next ? { part:'PART I', titol:(next.nav || next.titol), url:null } : { part:'PART II', titol:'Prestigi', url:'part-ii.html' };
+      const destSeg = next ? { part:'PART I', titol:(next.nav || next.titol), url:null } : { part:'PART II', titol:'Prestigi', url:'part-ii.html#intro' };
       const pintaBoto = (btn, dest, direccio) => {
         btn.style.visibility = dest ? 'visible' : 'hidden';
         if (!dest) return;
@@ -306,6 +328,7 @@ body.pip-en-portada .nav-seccions { display: none; }
       };
       pintaBoto(btnAnt, destAnt, 'ant');
       pintaBoto(btnSeg, destSeg, 'seg');
+      pipEditorialActualitza(idx, destAnt, destSeg);
 
 
       if (!window.__pipInicialitzantEntrada) {
@@ -323,6 +346,47 @@ body.pip-en-portada .nav-seccions { display: none; }
       }
     }
 
+    function pipEditorialActualitza(idx, destAnt, destSeg) {
+      const current = seccions[idx].id;
+      document.querySelector('.pip-editorial-menu').open = false;
+      document.querySelectorAll('.pip-editorial-menu-panel [data-editorial-desti]').forEach(a => {
+        if(a.dataset.editorialDesti === current) a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      });
+      const pinta = (id, dest, section, label) => {
+        const a = document.getElementById(id);
+        a.hidden = !dest;
+        if (!dest) { a.removeAttribute('href'); return; }
+        a.href = dest.url || (section.id === 'portada' ? window.location.pathname : '#' + section.id);
+        a.title = label + ': ' + dest.titol;
+        a.setAttribute('aria-label', a.title);
+        const item = section && document.querySelector('.pip-editorial-menu-panel [data-editorial-desti="' + section.id + '"]');
+        const nom = item ? item.textContent : dest.titol;
+        const etiqueta = document.createElement('span');
+        etiqueta.className = 'pip-editorial-nav-label';
+        etiqueta.textContent = label;
+        const titol = document.createElement('span');
+        titol.textContent = id.endsWith('-ant') ? '← ' + nom : nom + ' →';
+        a.replaceChildren(etiqueta, titol);
+      };
+      pinta('pip-editorial-ant', destAnt, seccions[idx-1], 'Anterior');
+      pinta('pip-editorial-seg', destSeg, seccions[idx+1], 'Següent');
+    }
+    document.querySelectorAll('.pip-editorial-menu-panel [data-editorial-desti]').forEach(a => {
+      a.addEventListener('click', e => {
+        if(e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const idx = seccions.findIndex(s => s.id === a.dataset.editorialDesti);
+        if(idx >= 0) mostraSeccio(idx);
+      });
+    });
+    ['ant','seg'].forEach(dir => {
+      document.getElementById('pip-editorial-'+dir).addEventListener('click',e => {
+        if(e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if(dir === 'ant') navegarAnterior(); else navegarSeguent();
+      });
+    });
     function navegarAnterior() { if (actual > 0) mostraSeccio(actual - 1); else if (document.getElementById('btn-anterior').dataset.enllac) location.href = document.getElementById('btn-anterior').dataset.enllac; }
     function navegarSeguent() { if (actual < seccions.length - 1) mostraSeccio(actual + 1); else if (document.getElementById('btn-seguent').dataset.enllac) location.href = document.getElementById('btn-seguent').dataset.enllac; }
 
@@ -360,18 +424,8 @@ body.pip-en-portada .nav-seccions { display: none; }
       const hash = window.location.hash.replace('#', '');
       const idx = hash ? seccions.findIndex(s => s.id === hash) : 0;
       if (idx >= 0) {
-        actual = idx;
-        const s = seccions[idx];
-        document.querySelectorAll('.seccio-contingut').forEach(el => el.style.display = 'none');
-        document.getElementById('seccio-' + s.id).style.display = 'block';
-        document.getElementById('titol-sup').textContent = s.sup;
-      document.body.classList.toggle('pip-en-portada', s.id === 'portada');
-        document.getElementById('titol-principal').textContent = s.titol;
-        document.querySelectorAll('.sidebar-link').forEach(a => a.classList.remove('actiu'));
-        const lnk = document.querySelector('.sidebar-link[data-seccio="' + s.id + '"]');
-        if (lnk) lnk.classList.add('actiu');
-        document.documentElement.scrollTop = 0;
-        document.querySelector('.contingut-sidebar').scrollTop = 0;
+        window.__pipInicialitzantEntrada = true;
+        try { mostraSeccio(idx); } finally { window.__pipInicialitzantEntrada = false; }
       }
     });
 
@@ -444,9 +498,9 @@ body.pip-en-portada .nav-seccions { display: none; }
 <script src="js/buscador.js"></script>
 <script src="js/scroll-fade.js"></script>
 <script src="js/textos.js"></script>
-<script src="js/mercat.js?v=20261015hoverfinal"></script>
-<script src="js/decades-resum.js?v=20261015hoverfinal"></script>
-<script src="js/part-i.js?v=20261026comparativarankings12"></script>
+<script src="js/mercat.js?v=20261203titols"></script>
+<script src="js/decades-resum.js?v=20261203titols"></script>
+<script src="js/part-i.js?v=20261130capcaleres2"></script>
 <script src="js/notes-tooltip.js"></script>
 <!-- ── Drawer mòbil ── -->
 <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
@@ -546,32 +600,9 @@ body.pip-en-portada .nav-seccions { display: none; }
 <!-- Cloudflare Web Analytics -->
 <script data-cf-beacon='{"token": "0397de98e87d437fab4adad72842a7c8"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
 <!-- End Cloudflare Web Analytics -->
-<script id="pip-entrada-md-loader">
-/* Textos de les entrades I, II i III: un únic Markdown compartit. */
-(async function () {
-  const part = document.body.classList.contains('part-iii') ? 'iii' :
-               document.body.classList.contains('part-ii') ? 'ii' : 'i';
-  const entrada = document.getElementById('seccio-portada');
-  if (!entrada) return;
-  try {
-    const resposta = await fetch(pipPath('textos/introduccions-parts.md'));
-    if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
-    const md = await resposta.text();
-    function bloc(tipus) {
-      const inici = '<!-- ' + part + ':' + tipus + ' -->';
-      const fi = '<!-- fi:' + part + ':' + tipus + ' -->';
-      const a = md.indexOf(inici), b = md.indexOf(fi, a + inici.length);
-      if (a < 0 || b < 0) throw new Error('Bloc absent: ' + part + '/' + tipus);
-      return md.slice(a + inici.length, b).trim();
-    }
-    for (const tipus of ['preguntes', 'final']) {
-      const desti = entrada.querySelector('.pip-entrada-' + tipus);
-      if (desti) desti.innerHTML = marked.parse(bloc(tipus)).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
-    }
-  } catch (error) {
-    console.error('No s’ha pogut carregar el Markdown de les introduccions. Es conserva el text de reserva.', error);
-  }
-})();
+
+<script>
+(function(){const menu=document.querySelector('.pip-editorial-menu');document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});})();
 </script>
 </body>
 </html>

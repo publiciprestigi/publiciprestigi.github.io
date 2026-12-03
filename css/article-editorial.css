@@ -1,0 +1,330 @@
+/* Composició editorial compartida de les Parts I, II i III. */
+body.pip-editorial.part-i { --editorial-accent:#2a5582; --editorial-fons:#f1f3f4; }
+body.pip-editorial.part-ii { --editorial-accent:#9B2335; --editorial-fons:#f5f0f0; }
+body.pip-editorial.part-iii { --editorial-accent:#5a4a8a; --editorial-fons:#f3f1f6; }
+body.pip-editorial .layout-sidebar { display:block; }
+body.pip-editorial .layout-sidebar > .sidebar { display:none; }
+body.pip-editorial .contingut-sidebar {
+  width:100%; max-width:calc(var(--amplada-text) + 48px);
+  margin:0 auto; padding:0 24px 56px;
+}
+body.pip-editorial .titol-sticky { position:static; padding:40px 0 0; margin:0 0 24px; }
+body.pip-editorial .seccio-contingut, body.pip-editorial .nav-seccions { margin-left:auto; margin-right:auto; }
+body.pip-editorial .pip-editorial-visual { margin:0 0 30px; border-radius:3px; overflow:hidden; }
+body.pip-editorial .pip-editorial-foto { width:100%; aspect-ratio:16 / 9; }
+body.pip-editorial .pip-editorial-foto img { display:block; width:100%; height:100%; object-fit:cover; }
+body.pip-editorial .pip-editorial-grafic {
+  background:var(--editorial-fons); width:100%; display:flex; justify-content:center; align-items:center;
+  padding:12px 20px;
+}
+body.pip-editorial .pip-editorial-grafic svg { display:block; width:100%; max-width:440px; height:auto; font-family:var(--font-principal); }
+body.pip-editorial .pip-editorial-dada { background:var(--editorial-fons); padding:24px 32px; min-height:112px; display:flex; align-items:center; }
+body.pip-editorial .pip-editorial-dada .inici-mini-tipus { display:flex; flex-direction:column; gap:6px; color:var(--editorial-accent); }
+body.pip-editorial .pip-editorial-dada strong { font-size:1.85rem; line-height:1.15; font-weight:600; }
+body.pip-editorial .pip-editorial-dada small { font-size:.8rem; color:var(--color-text-suau); }
+body.pip-editorial .pip-editorial-dada .inici-mini-metodologia strong { font-size:1.25rem; font-weight:500; }
+body.pip-editorial .nav-seccions > #btn-anterior, body.pip-editorial .nav-seccions > #btn-seguent { display:none; }
+body.pip-editorial .nav-seccions { padding-top:0; margin-top:48px; }
+body.pip-editorial .nav-seccions::before { display:none; }
+body.pip-editorial.pip-en-portada .nav-seccions { display:none; }
+body.pip-editorial .pip-editorial-index { grid-column:1/-1; border-top:2px solid var(--editorial-accent); padding-top:17px; }
+body.pip-editorial .pip-editorial-index-cap { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:23px; }
+body.pip-editorial .pip-editorial-index h2 { color:var(--editorial-accent); font-size:1.05rem; font-weight:600; margin:0; }
+body.pip-editorial .pip-editorial-fletxes { display:flex; gap:20px; align-items:center; }
+body.pip-editorial .pip-editorial-fletxes a { display:inline-flex; align-items:center; justify-content:center; min-width:28px; min-height:32px; font-size:1.2rem; line-height:1; color:var(--editorial-accent); text-decoration:none; }
+body.pip-editorial .pip-editorial-fletxes a[hidden] { display:none; }
+body.pip-editorial .pip-editorial-index ul { list-style:none; margin:0; padding:0; }
+body.pip-editorial .pip-editorial-index li { margin:0; padding:0; border-bottom:1px solid var(--color-linia); }
+body.pip-editorial .pip-editorial-index li a { display:block; padding:8px 0; font-size:.84rem; line-height:1.5; text-decoration:none; }
+body.pip-editorial .pip-editorial-index a:hover { color:var(--editorial-accent); text-decoration:underline; }
+body.pip-editorial .pip-editorial-index a[aria-current="page"] { color:var(--editorial-accent); font-weight:600; }
+body.pip-editorial .pip-editorial-complements { display:flex; gap:20px; margin-top:20px; font-size:.82rem; }
+body.pip-editorial .pip-editorial-complements a { text-decoration:none; color:var(--color-text-suau); }
+body.pip-editorial .seccio-contingut :is([id^="taula-"],.pip-taula-scroll):has(> table.pip3-taula-ampla) {
+  position:relative; left:50%; transform:translateX(-50%);
+  width:max-content; max-width:calc(100vw - 48px); overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+body.pip-editorial .seccio-contingut [id^="taula-"]:has(> .pip-taula-scroll > table.pip3-taula-ampla) { max-width:100%; overflow:visible; }
+body.pip-editorial .seccio-contingut :is([id^="taula-"],.pip-taula-scroll)>table.pip3-taula-ampla { margin-left:auto; margin-right:auto; }
+@media(max-width:900px) {
+  body.pip-editorial .contingut-sidebar { padding:0 20px 40px; }
+  body.pip-editorial .titol-sticky { padding:24px 0 0; margin-bottom:18px; }
+  body.pip-editorial .pip-editorial-visual { margin-bottom:23px; }
+  body.pip-editorial .pip-editorial-grafic { padding:8px 12px; }
+  body.pip-editorial .pip-editorial-dada { padding:20px 24px; min-height:96px; }
+  body.pip-editorial .seccio-contingut :is([id^="taula-"],.pip-taula-scroll):has(> table.pip3-taula-ampla) { max-width:calc(100vw - 40px); }
+}
+
+/* Navegació seqüencial al peu de l'índex, abans de Tornar a dalt. */
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes { margin-top:22px; justify-content:space-between; }
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes #pip-editorial-seg { margin-left:auto; }
+
+/* Taules de les dècades: eix central compartit amb el text i les fotografies. */
+@media (min-width:901px) {
+  body.pip-editorial.part-i .pip-editorial-taula-decada {
+    position:relative; left:50%; transform:translateX(-50%);
+    width:960px; max-width:calc(100vw - 48px);
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+  }
+  body.pip-editorial.part-i .pip-editorial-taula-decada .taula-films {
+    width:100%; margin-left:auto; margin-right:auto;
+  }
+}
+
+/* Introduccions de part: un sol paràgraf i enllaç editorial al primer capítol. */
+body.pip-editorial .pip-entrada .pip-entrada-cta { justify-content:flex-end; margin-top:26px; }
+body.pip-editorial .pip-entrada .pip-entrada-enllac { color:var(--editorial-accent); font-size:.9rem; text-decoration:none; }
+body.pip-editorial .pip-entrada .pip-entrada-enllac:hover { text-decoration:underline; }
+
+/* Segona prova: índex contextual, sense duplicar la navegació final. */
+.pip-editorial-menu { display:none; }
+body.pip-editorial .pip-editorial-titol-fila { display:flex; align-items:baseline; gap:12px; position:relative; }
+body.pip-editorial .pip-editorial-menu { display:block; flex:0 0 auto; position:relative; align-self:center; }
+body.pip-editorial .pip-editorial-menu summary {
+  display:flex; align-items:center; justify-content:center;
+  width:28px; height:32px; list-style:none; cursor:pointer;
+  color:var(--color-text-suau);
+}
+body.pip-editorial .pip-editorial-menu summary::-webkit-details-marker { display:none; }
+body.pip-editorial .pip-editorial-menu summary:hover,
+body.pip-editorial .pip-editorial-menu[open] summary { color:var(--editorial-accent); }
+body.pip-editorial .pip-editorial-menu-panel {
+  position:absolute; top:calc(100% + 10px); left:0; z-index:25;
+  width:280px; max-width:calc(100vw - 40px);
+  max-height:min(65vh,540px); overflow:auto;
+  background:#fff; border:1px solid var(--color-linia);
+  box-shadow:0 4px 16px rgba(0,0,0,.07); padding:15px 0;
+}
+body.pip-editorial .pip-editorial-menu-titol {
+  font-size:.8rem; font-weight:600; color:var(--editorial-accent);
+  margin:0 16px 12px; padding-bottom:9px; border-bottom:1px solid var(--color-linia);
+}
+body.pip-editorial .pip-editorial-menu-panel ul { list-style:none; margin:0; padding:0; }
+body.pip-editorial .pip-editorial-menu-panel a {
+  display:block; font-size:.85rem; line-height:1.4; padding:6px 16px;
+  color:var(--color-text-suau); text-decoration:none; border-left:2px solid transparent;
+}
+body.pip-editorial .pip-editorial-menu-panel a:hover { color:var(--color-text); background:#f5f5f5; }
+body.pip-editorial .pip-editorial-menu-panel a[aria-current="page"] {
+  color:var(--color-text); border-left-color:var(--color-text); background:#f5f5f5; font-weight:600;
+}
+body.pip-editorial .pip-editorial-menu-complement { border-top:1px solid var(--color-linia); margin-top:12px; padding-top:9px; }
+
+/* Tercera prova: el menú ocupa el marge esquerre, no la columna de lectura. */
+@media(min-width:901px) {
+  body.pip-editorial .pip-editorial-titol-fila { display:block; }
+  body.pip-editorial .pip-editorial-menu {
+    position:absolute; right:calc(100% + 20px); top:0;
+  }
+}
+@media(min-width:1200px) {
+  body.pip-editorial .pip-editorial-menu-panel {
+    left:auto; right:0;
+    width:min(260px, calc((100vw - var(--amplada-text)) / 2 - 40px));
+  }
+}
+
+/* Navegació seqüencial editorial */
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes {margin-top:0;gap:24px;align-items:flex-start;}
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes a, body.pip-editorial .pip-entrada .pip-entrada-enllac {font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--editorial-accent);padding:8px 0;min-height:44px;}
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes #pip-editorial-ant {text-align:left;justify-content:flex-start;}
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes #pip-editorial-seg {text-align:right;justify-content:flex-end;}
+body.pip-editorial .pip-entrada .pip-entrada-cta {border-top:2px solid var(--editorial-accent);padding-top:17px;margin-top:48px;}
+body.pip-editorial .pip-editorial-menu-panel {width:280px;}
+@media(min-width:901px) and (max-width:1199px){body.pip-editorial .pip-editorial-menu-panel {left:0;right:auto;}}
+@media(max-width:900px){body.pip-editorial .pip-editorial-titol-fila {align-items:flex-start;}}
+
+/* Etiquetes de la navegació seqüencial. */
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes a:not([hidden]),
+body.pip-editorial .pip-entrada .pip-entrada-enllac {display:flex;flex-direction:column;gap:4px;align-items:flex-start;}
+body.pip-editorial .pip-editorial-index > .pip-editorial-fletxes #pip-editorial-seg:not([hidden]),
+body.pip-editorial .pip-entrada .pip-entrada-enllac {align-items:flex-end;text-align:right;}
+body.pip-editorial .pip-editorial-nav-label {font-size:.78rem;font-weight:400;line-height:1.35;color:var(--color-text-suau);}
+
+
+/* Ritme editorial: un únic marge exterior per peça visual. */
+body.pip-editorial .seccio-contingut { --pip-espai-visual:36px; }
+body.pip-editorial .seccio-contingut .text-md > :is(ul,ol) + p {
+  margin-top:1.25rem;
+}
+body.pip-editorial .seccio-contingut > :is([id^="taula-"],[id^="grafic-"],#seccio-mercat-grafic,#pip-panorama-content,#pip-panorama-espectadors):not(:empty) {
+  margin-top:var(--pip-espai-visual)!important;
+  margin-bottom:var(--pip-espai-visual)!important;
+}
+body.pip-editorial .seccio-contingut > [id^="taula-"] > table,
+body.pip-editorial .seccio-contingut > [id^="taula-"] > .pip-taula-scroll,
+body.pip-editorial .seccio-contingut > [id^="taula-"] > .pip-taula-scroll > table {
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+body.pip-editorial .seccio-contingut .text-md > :is(table,.pip-taula-scroll,.taula-scroll-wrap) {
+  margin-top:var(--pip-espai-visual)!important;
+  margin-bottom:var(--pip-espai-visual)!important;
+}
+body.pip-editorial .seccio-contingut .text-md > :is(.pip-taula-scroll,.taula-scroll-wrap) > table {
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+/* Les taules amb capçalera oberta mantenen el marge exterior editorial complet. */
+body.pip-editorial .seccio-contingut > :is([id^="taula-"],#seccio-mercat-grafic):not(:empty):has(table:is(.taula-films,.taula-ranking,.taula-festivals,.taula-decades-resum)):not(#seccio-mercat-grafic) {
+  margin-top:var(--pip-espai-visual)!important;
+}
+/* Una mica més d'aire després de les taules, sense afectar els gràfics. */
+body.pip-editorial .seccio-contingut > :is([id^="taula-"],#seccio-mercat-grafic):not(:empty):has(table):not(#seccio-mercat-grafic),
+body.pip-editorial .seccio-contingut .text-md > :is(table,.pip-taula-scroll:has(table),.taula-scroll-wrap:has(table)) {
+  margin-bottom:calc(var(--pip-espai-visual) + 8px)!important;
+}
+/* Els marges adjacents no s'han d'acumular amb els dels blocs de text. */
+body.pip-editorial .seccio-contingut > .text-md:has(+ :is([id^="taula-"],[id^="grafic-"],#seccio-mercat-grafic,#pip-panorama-content,#pip-panorama-espectadors)),
+body.pip-editorial .seccio-contingut > .text-md:has(> :is(table,.pip-taula-scroll,.taula-scroll-wrap):last-child) {
+  margin-bottom:0;
+}
+body.pip-editorial .seccio-contingut > :is([id^="taula-"],[id^="grafic-"],#seccio-mercat-grafic,#pip-panorama-content,#pip-panorama-espectadors) + .text-md,
+body.pip-editorial .seccio-contingut > .text-md:has(> :is(table,.pip-taula-scroll,.taula-scroll-wrap):last-child) + .text-md {
+  margin-top:0!important;
+}
+body.pip-editorial .seccio-contingut > .text-md-comentari:not(:empty) + .text-md:not(.text-md-comentari):not(:empty) {
+  margin-top:1.25rem;
+}
+@media(max-width:600px) {
+  body.pip-editorial .seccio-contingut { --pip-espai-visual:28px; }
+}
+
+
+/* Gràfics cronològics: columna ampliada centrada, amb marges laterals. */
+@media(min-width:901px) {
+  body.pip-editorial .seccio-contingut > :is(#grafic-sa-bloc,#grafic-ai-bloc,#grafic-lleis,#grafic-bunuel-bloc) {
+    position:relative;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(860px, calc(100vw - 96px));
+    max-width:none;
+  }
+}
+
+/* Tancament del capítol de lleis: separació equilibrada a banda i banda de la línia. */
+body.pip-editorial #seccio-lleis > .text-md-comentari[data-bloc="conclusio"] {
+  margin-top:36px;
+  padding-top:36px;
+}
+
+/* Conclusions: separadors abans de cadascuna de les set paradoxes. */
+body.pip-editorial #seccio-conclusions > .text-md:is([data-bloc="punt-1-cap"],[data-bloc="punt-2-cap"],[data-bloc="punt-3"],[data-bloc="punt-4"],[data-bloc="punt-5"],[data-bloc="punt-6"],[data-bloc="punt-7"]) {
+  border-top:1px solid #e5e5e5;
+  margin-top:44px;
+  padding-top:36px;
+}
+body.pip-editorial #seccio-conclusions > .text-md:is([data-bloc="punt-1-cap"],[data-bloc="punt-2-cap"],[data-bloc="punt-3"],[data-bloc="punt-4"],[data-bloc="punt-5"],[data-bloc="punt-6"],[data-bloc="punt-7"]) > h2:first-child {
+  margin-top:0;
+}
+
+body.pip-editorial #seccio-conclusions > .text-md[data-bloc="punt-1-cap"] {
+  margin-top:36px;
+}
+body.pip-editorial #seccio-conclusions > .pip-mini-mercats {
+  margin-top:30px;
+}
+
+
+/* Desplegables de taules: mateix eix i ritme visual en totes les parts. */
+body.pip-editorial .seccio-contingut tr.fila-boto-context > td {
+  padding:var(--pip-espai-visual) 0 0!important;
+  border:0!important;
+  background:transparent!important;
+}
+body.pip-editorial .seccio-contingut tr.fila-boto-context:has(+ tr:not([hidden]):not([style*="display:none"]):not([style*="display: none"])) > td {
+  padding-bottom:var(--pip-espai-visual)!important;
+}
+body.pip-editorial .seccio-contingut .btn-context {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  margin:0!important;
+}
+body.pip-editorial .seccio-contingut :is(.fora-competicio-bloc,.oscar-professionals-bloc,.efa-context-bloc) {
+  margin:0!important;
+}
+body.pip-editorial .seccio-contingut :is(.fora-competicio-contingut,.oscar-professionals-contingut,.efa-context-contingut):not([hidden]) {
+  padding-top:var(--pip-espai-visual)!important;
+}
+body.pip-editorial .seccio-contingut :is(.fora-competicio-contingut,.oscar-professionals-contingut,.efa-context-contingut) > table {
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+body.pip-editorial .seccio-contingut > :is([id^="fora-competicio-"],[id^="taula-"]):has(> :is(.fora-competicio-bloc,.oscar-professionals-bloc,.efa-context-bloc)) {
+  margin-top:var(--pip-espai-visual)!important;
+  margin-bottom:var(--pip-espai-visual)!important;
+}
+body.pip-editorial .seccio-contingut > :is([id^="taula-"],[id^="fora-competicio-"]) + .text-md:empty {
+  margin:0!important;
+  padding:0!important;
+  display:none;
+}
+
+/* Les files addicionals no han de recalcular les columnes visibles. */
+body.pip-editorial .seccio-contingut :is(.pip-cols-decada,.pip-cols-ranking,.pip-cols-prestigi) {
+  table-layout:fixed;
+  width:100%;
+}
+body.pip-editorial .seccio-contingut .pip-cols-ranking td.col-subtil {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body.pip-editorial .seccio-contingut :is(.pip-cols-decada,.pip-cols-ranking,.pip-cols-prestigi) th {
+  white-space:normal;
+}
+body.pip-editorial .seccio-contingut :is(.pip-cols-decada,.pip-cols-ranking,.pip-cols-prestigi) td:not(.col-num):not(.col-var) {
+  overflow-wrap:break-word;
+}
+@media(max-width:900px){
+  body.pip-editorial .seccio-contingut [id^="taula-"]:has(> :is(.pip-cols-decada,.pip-cols-ranking,.pip-cols-prestigi)) {
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  body.pip-editorial .seccio-contingut :is(.pip-cols-decada,.pip-cols-ranking,.pip-cols-prestigi) {
+    display:table;
+    max-width:none;
+    min-width:720px;
+  }
+  body.pip-editorial .seccio-contingut .pip-cols-decada {min-width:960px;}
+}
+
+/* Les posicions del rànquing no es poden partir entre línies. */
+body.pip-editorial .seccio-contingut :is(.pip-cols-ranking,.pip-cols-prestigi,.pip-cols-decada) td.col-pos {white-space:nowrap;overflow-wrap:normal;word-break:normal;}
+body.pip-editorial .seccio-contingut .pip-cols-prestigi td.col-pos {padding-right:8px;}
+
+/* Separador entre festivals i acadèmies: mateix ritme que el tancament de lleis. */
+body.pip-editorial.part-ii #seccio-espectadors > #taula-ranking-academies.ranking-academies-bloc {
+  margin-top:18px!important;
+  padding-top:36px;
+  border-top:1px solid #e5e5e5;
+}
+body.pip-editorial.part-ii #seccio-espectadors > .text-md-comentari[data-bloc="comentari"]:has(+ #taula-ranking-academies) {
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+}
+
+/* Rànquings de directors: subtítols sense filet decoratiu. */
+body.pip-editorial #seccio-directors .subtitol-ranking-gran {
+  border-bottom:0;
+  padding-bottom:12px;
+}
+
+/* Peus de fotografia: tractament editorial compartit CA/ES. */
+body.pip-editorial .pip-editorial-foto figcaption {
+  color: #757575;
+  font-weight: 400;
+  text-align: left;
+}
+
+/* Acció secundària de retorn a l'inici del capítol. */
+body.pip-editorial .nav-seccions .pip-nav-pujar {
+  color:var(--color-text);
+  font-size:1.2rem;
+  font-weight:400;
+  line-height:1.4;
+  min-width:44px;
+  min-height:44px;
+  padding:8px 0;
+}
+body.pip-editorial .nav-seccions .pip-nav-pujar:hover { color:var(--color-text); text-decoration:none; }

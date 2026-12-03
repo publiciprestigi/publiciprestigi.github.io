@@ -90,11 +90,11 @@ El acceso a la dirección, a la financiación y al reconocimiento se ha ampliado
 
 <p class="subtitol-punt">El público y el canon construyen memorias diferentes de una misma historia.</p>
 
-Cuando pensamos en el gran cine español de las últimas décadas, pensamos sobre todo en los autores legitimados por los festivales, la crítica y la academia. El cine popular ocupa un lugar central en la memoria personal de millones de espectadores, pero a menudo un lugar secundario en la historia cultural.
+Cuando pensamos en el gran cine de las últimas décadas, pensamos sobre todo en los autores legitimados por los festivales, la crítica y la academia. El cine popular ocupa un lugar central en la memoria personal de millones de espectadores, pero a menudo un lugar secundario en la historia cultural.
 
 Estas dos memorias se construyen de manera diferente, pero no viven siempre separadas. Buena parte del núcleo central del canon corresponde a películas que combinaron reconocimiento y audiencias amplias. La distancia se hace más visible en los extremos: obras con muy poco público que las instituciones del prestigio han preservado, interpretado y transmitido, y grandes éxitos populares que apenas han entrado en la memoria cultural legitimada.
 
-La memoria popular opera por vías sociales, afectivas y cotidianas: perdura en el lenguaje, los personajes, las escenas y las referencias compartidas. Las reposiciones televisivas y otros circuitos secundarios de difusión la reactivan periódicamente, mientras que el canon construye su continuidad a través de la crítica, la historiografía y las instituciones culturales.
+La memoria popular perdura en el lenguaje, los personajes, las escenas y las referencias compartidas. Las reposiciones televisivas y otras formas de circulación la reactivan periódicamente, mientras que el canon construye su continuidad a través de la crítica, la historiografía y las instituciones culturales.
 
-El éxito popular no determina el valor artístico de una película, del mismo modo que el reconocimiento crítico no explica por sí solo su importancia social. Entre la memoria del público y la del prestigio crítico se dibuja una historia del cine más compleja y completa, que ninguna de las dos miradas puede explicar por sí sola. <sup>[32]</sup>
+El éxito popular no siempre se traduce en reconocimiento cultural, del mismo modo que el reconocimiento crítico no explica por sí solo la importancia social de una película. Entre la memoria del público y la del prestigio crítico se dibuja una visión más compleja y completa del cine español. <sup>[32]</sup>
 <!-- /punt-7 -->

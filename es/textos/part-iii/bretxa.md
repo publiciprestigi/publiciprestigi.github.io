@@ -27,6 +27,6 @@ El siguiente gráfico compara la evolución del ratio de brecha (línea negra), 
 
 <!-- post-grafic1 -->
 
-Visto así, la brecha no indica solo una menor presencia del cine de festivales en las salas. También puede leerse como un cambio de escala, en el que la producción crece notablemente desde los años 2000 mientras el mercado de salas se reduce. Una parte de la visibilidad, del valor y de la explotación comercial de este cine pasa ahora por otros mercados y ventanas, impulsadas por internet, la globalización del sector y la expansión de las plataformas.
+Visto así, la brecha no indica solo una menor presencia del cine de festivales en las salas. También puede leerse como un cambio de escala, en el que la producción crece notablemente desde los años 2000 mientras el mercado de salas se reduce, intensificando la competencia por acceder a él. Una parte de la visibilidad, del valor y de la explotación comercial de este cine pasa ahora por otros mercados y ventanas, impulsadas por internet, la globalización del sector y la expansión de las plataformas. La diversificación de estas vías de circulación puede haber contribuido, a su vez, al propio crecimiento de la producción.
 
 <!-- /post-grafic1 -->

@@ -50,7 +50,7 @@
     { ruta: 'textos/part-iii/conclusions.md',       titol: ES ? 'Conclusiones' : 'Conclusions',              part: 'III', seccio: 'conclusions',     url: 'part-iii.html#conclusions' },
   ];
 
-  const PART_COLOR = { 'I': '#2a5582', 'II': '#9B2335', 'III': '#6B3FA0' };
+  const PART_COLOR = { 'I': '#2a5582', 'II': '#9B2335', 'III': '#5a4a8a' };
 
   const normalitza = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const netejaHTML = value => String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -116,6 +116,7 @@
           const ubicacio = ruta.includes('fora-competicio') ? festivalSeccio(f.festival) : seccio;
           index.push({
             tipus: 'reconeixement',
+            esFilm: Boolean(f.titol),
             text: normalitza([titol,f.director,f.any,f.festival,detall,institució,grup,f.nom,f.professional].join(' ')),
             titol,
             subtitol: [f.director,institució,f.any,netejaHTML(detall).slice(0,90)].filter(Boolean).join(' · '),
@@ -301,7 +302,9 @@
     cont.innerHTML = resultats.map(r => {
       const color = PART_COLOR[r.part] || '#555';
       const etiqueta = r.etiqueta || (TXT.part + ' ' + r.part);
-      const badge = `<span class="buscador-badge" style="color:${color}">${escapaHTML(etiqueta)} · ${escapaHTML(r.titol)}</span>`;
+      const esFilm = r.tipus === 'film' || r.tipus === 'festival' || r.esFilm;
+      const titol = esFilm ? `<em>${escapaHTML(r.titol)}</em>` : escapaHTML(r.titol);
+      const badge = `<span class="buscador-badge" style="color:${color}">${escapaHTML(etiqueta)} · ${titol}</span>`;
       const sub = r.tipus === 'text'
         ? destacaText(r.subtitolRaw || r.subtitol, query)
         : escapaHTML(r.subtitol);

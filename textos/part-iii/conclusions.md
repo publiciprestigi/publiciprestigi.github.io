@@ -90,11 +90,11 @@ L’accés a la direcció, al finançament i al reconeixement s’ha ampliat, pe
 
 <p class="subtitol-punt">El públic i el cànon construeixen memòries diferents de la mateixa història.</p>
 
-Quan pensem en el gran cinema espanyol de les darreres dècades, pensem sobretot en els autors legitimats pels festivals, la crítica i l’acadèmia. El cinema popular ocupa un lloc central en la memòria personal de milions d’espectadors, però sovint un lloc secundari en la història cultural.
+Quan pensem en el gran cinema de les darreres dècades, pensem sobretot en els autors legitimats pels festivals, la crítica i l’acadèmia. El cinema popular ocupa un lloc central en la memòria personal de milions d’espectadors, però sovint un lloc secundari en la història cultural.
 
 Aquestes dues memòries es construeixen de manera diferent, però no viuen sempre separades. Bona part del nucli central del cànon correspon a pel·lícules que van combinar reconeixement i audiències àmplies. La distància es fa més visible als extrems: obres amb molt poc públic que les institucions del prestigi han preservat, interpretat i transmès, i grans èxits populars que gairebé no han entrat en la memòria cultural legitimada.
 
-La memòria popular opera per vies socials, afectives i quotidianes: perdura en el llenguatge, els personatges, les escenes i els referents compartits. Les reposicions televisives i altres circuits secundaris de difusió la reactiven periòdicament, mentre que el cànon construeix la seva continuïtat a través de la crítica, la historiografia i les institucions culturals.
+La memòria popular perdura en el llenguatge, els personatges, les escenes i els referents compartits. Les reposicions televisives i altres formes de circulació la reactiven periòdicament, mentre que el cànon construeix la seva continuïtat a través de la crítica, la historiografia i les institucions culturals.
 
-L’èxit popular no determina el valor artístic d’una pel·lícula, de la mateixa manera que el reconeixement crític no explica per si sol la seva importància social. Entre la memòria del públic i la del prestigi crític es dibuixa una història del cinema més complexa i completa, que cap de les dues mirades pot explicar per si sola. <sup>[32]</sup>
+L’èxit popular no sempre es tradueix en reconeixement cultural, de la mateixa manera que el reconeixement crític no explica per si sol la importància social d’una pel·lícula. Entre la memòria del públic i la del prestigi crític es dibuixa una visió més complexa i completa del cinema espanyol. <sup>[32]</sup>
 <!-- /punt-7 -->

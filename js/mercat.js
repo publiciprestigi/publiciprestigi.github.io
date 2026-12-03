@@ -68,8 +68,8 @@ async function construirGraficMercat() {
   cont.innerHTML = `
     <div class="grafic-mercat-wrap">
       <p id="grafic-mercat-titol" class="grafic-mercat-titol">${pipMercatT(
-        'Entrades venudes a Espanya i evolució de la població (1965–2025)',
-        'Entradas vendidas en España y evolución de la población (1965–2025)'
+        'Entrades venudes i evolució de la població a Espanya (1965–2025)',
+        'Entradas vendidas y evolución de la población en España (1965–2025)'
       )}</p>
       <div class="mercat-view-controls" role="group" aria-label="${pipMercatT('Canvia la lectura del gràfic','Cambia la lectura del gráfico')}">
         <button type="button" class="mercat-view-toggle is-active" data-view="mercat" aria-pressed="true">${pipMercatT('Mercat i població','Mercado y población')}</button>
@@ -304,8 +304,8 @@ async function construirGraficMercat() {
       chart.config.type = 'bar';
       chart.data.datasets = mercatDatasets;
       titol.textContent = pipMercatT(
-        'Entrades venudes a Espanya i evolució de la població (1965–2025)',
-        'Entradas vendidas en España y evolución de la población (1965–2025)'
+        'Entrades venudes i evolució de la població a Espanya (1965–2025)',
+        'Entradas vendidas y evolución de la población en España (1965–2025)'
       );
       peu.textContent = pipMercatT(
         'Entrades venudes (barres) i població (línia) a Espanya, 1965–2025.',

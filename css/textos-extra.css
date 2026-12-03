@@ -241,8 +241,8 @@ th.col-iic-header {
 .seccio-contingut .text-md-intermedi h2 {
   font-size: 1.25rem;
   font-weight: 600;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
+  margin-top: 32px;
+  margin-bottom: 13px;
   padding-bottom: 0;
   border-bottom: none;
 }
@@ -388,3 +388,16 @@ th.col-iic-header {
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+/* Resum per dècada — tres lectures, model gràfic d'Origen i distribució. */
+#grafic-decades .pip-dec-switch{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:0 0 23px}
+#grafic-decades .pip-dec-toggle{appearance:none;border:1px solid #d5d5d5;background:#fff;color:#666;border-radius:999px;padding:7px 13px;font:500 11px/1 Inter,-apple-system,Arial,sans-serif;cursor:pointer}
+#grafic-decades .pip-dec-toggle[aria-pressed="true"]{background:#363737;color:#fff;border-color:#363737}
+#grafic-decades .pip-dec-toggle:focus-visible{outline:2px solid #363737;outline-offset:3px}
+#grafic-decades .pip-dec-rows{max-width:650px;margin:0 auto;padding:3px 0 0}
+#grafic-decades .pip-dec-row{display:grid;grid-template-columns:65px minmax(0,1fr) 72px;align-items:center;gap:13px;margin:12px 0;font:400 12px/1.4 Inter,-apple-system,Arial,sans-serif;color:#555}
+#grafic-decades .pip-dec-track{height:12px;background:#f3f3f3}
+#grafic-decades .pip-dec-fill{height:100%}
+#grafic-decades .pip-dec-row strong{font-size:12px;font-weight:600;text-align:right;color:#363737;white-space:nowrap;font-variant-numeric:tabular-nums}
+#seccio-decades .text-md-comentari[data-bloc="comentari"]{border-top:none;padding-top:0;margin-top:16px}
+@media(max-width:540px){#grafic-decades .pip-dec-row{grid-template-columns:43px minmax(0,1fr) 58px;gap:7px}#grafic-decades .pip-dec-toggle{padding:7px 9px}}

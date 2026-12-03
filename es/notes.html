@@ -26,9 +26,9 @@
 
     .notes-grup {
       border-top: 1px solid var(--color-linia);
-      padding-top: 28px;
+      padding-top: 48px;
       margin-bottom: 0;
-      padding-bottom: 40px;
+      padding-bottom: 24px;
     }
     .notes-grup:first-child {
       border-top: none;
@@ -114,6 +114,7 @@
       return base + path;
     };
   </script>
+<style id="pip-nav-colors">.navegacio .nav-link:not(.actiu){color:var(--color-text-suau)}.navegacio .nav-link:not(.actiu):hover{color:var(--color-text)}</style>
 </head>
 <body>
 
@@ -148,11 +149,9 @@
 
   <nav class="navegacio">
     <div class="navegacio-interior">
-      <a href="/es/" class="nav-link">Inicio</a>
       <a href="part-i.html" class="nav-link">I — Público</a>
       <a href="part-ii.html" class="nav-link">II — Prestigio</a>
       <a href="part-iii.html" class="nav-link">III — Análisis</a>
-      <a href="sobre.html" class="nav-link">Sobre el proyecto</a>
     </div>
   </nav>
 
@@ -382,9 +381,11 @@
     </div>
 </main>
 
-  <footer class="peu">
+  <button class="pip-complement-pujar" type="button" aria-label="Volver arriba" onclick="document.documentElement.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V4 M7 13L16 4L25 13"/></svg></button>
+  <div class="pip-sobre-peu" style="text-align:center;padding:0 24px 32px"><a href="sobre.html" style="color:#343434;font-size:.9rem;line-height:1.45;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">Sobre el proyecto</a></div>
+<footer class="peu">
     <div class="peu-interior">
-      <span>© 2026 Marc Prades · <a href="legal.html">Aviso legal</a> · <a href="legal.html#privacitat">Privacidad</a> · <a href="legal.html#propietat">Licencia CC BY-NC 4.0</a> · <a href="legal.html#fotografies">Fotografías</a></span>
+      <span>© 2026 Marc Prades · <a href="legal.html">Aviso legal</a> · <a href="legal.html#privacitat">Privacidad</a> · <a href="legal.html#propietat">Licencia CC BY-NC 4.0</a></span>
       <span><a href="https://publiciprestigi.substack.com" target="_blank" rel="noopener">publiciprestigi.substack.com</a></span>
     </div>
   </footer>

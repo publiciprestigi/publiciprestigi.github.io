@@ -39,7 +39,7 @@ function construirFila(film, decada, hidden) {
   const display = hidden ? 'display:none;' : '';
   const styleAttr = (bg || display) ? `style="${display}${bg ? 'background:' + bg + ';border-bottom:2px solid #fff' : ''}"` : '';
   return `<tr class="${cls}" data-context="${!film.in_top100}" ${styleAttr}>
-    <td>${film.pos_decade}</td>
+    <td class="col-pos" style="text-align:center;padding-right:4px;white-space:nowrap;overflow-wrap:normal;word-break:normal">${film.pos_decade}</td>
     <td class="col-subtil col-center">${posHist}</td>
     <td class="col-titol">${titol}</td>
     <td class="col-subtil">${film.director}</td>
@@ -47,23 +47,23 @@ function construirFila(film, decada, hidden) {
     <td class="col-num col-gris">${fmtMercat(film.mercat_M, film.mercat_estimat)}</td>
     <td class="col-num col-gris">${fmtPct(film.penetracio, film.penetracio_estimat)}</td>
     <td class="col-num col-gris">${fmtPct(film.quota, film.quota_estimat)}</td>
-    <td class="col-num col-iic">${fmtIIC(film.iic)}</td>
+    <td class="col-num col-iic" style="text-align:right!important">${fmtIIC(film.iic)}</td>
     <td class="col-context-doc">${md2html(PIP_ES ? (film.context_text_es || film.context_text) : film.context_text)}</td>
   </tr>`;
 }
 
 function capcalera() {
   return `<thead><tr>
-    <th>#</th>
-    <th class="col-subtil col-center">T100</th>
-    <th>${pipT('Títol','Título')}</th>
-    <th class="col-subtil">${pipT('Direcció','Dirección')}</th>
-    <th class="col-num">${pipT('Espectadors','Espectadores')}</th>
-    <th class="col-num col-gris">${pipT('Mercat','Mercado')}</th>
-    <th class="col-num col-gris">${pipT('Penetració','Penetración')}</th>
-    <th class="col-num col-gris">${pipT('Quota','Cuota')}</th>
-    <th class="col-num col-iic">IIC</th>
-    <th class="col-context-doc col-context-header">${pipT('Context','Contexto')}</th>
+    <th style="text-align:center!important;padding-right:4px">#</th>
+    <th class="col-subtil col-center" style="text-align:center!important;padding-right:14px">T100</th>
+    <th style="text-align:left!important">${pipT('Títol','Título')}</th>
+    <th class="col-subtil" style="text-align:left!important">${pipT('Direcció','Dirección')}</th>
+    <th class="col-num" style="text-align:right!important">${pipT('Espectadors','Espectadores')}</th>
+    <th class="col-num col-gris" style="text-align:right!important">${pipT('Mercat','Mercado')}</th>
+    <th class="col-num col-gris" style="text-align:right!important">PENETR.</th>
+    <th class="col-num col-gris" style="text-align:right!important">${pipT('Quota','Cuota')}</th>
+    <th class="col-num col-iic" style="text-align:right!important">IIC</th>
+    <th class="col-context-doc col-context-header" style="text-align:left!important">${pipT('Context','Contexto')}</th>
   </tr></thead>`;
 }
 
@@ -74,7 +74,8 @@ function construirTaulaDècada(decadaId, cont) {
   const top100 = films.filter(f => f.in_top100);
   const context = films.filter(f => !f.in_top100);
   cont.innerHTML = `
-    <table class="taula-films" data-decada="${decadaId}">
+    <table class="taula-films pip-cols-decada" data-decada="${decadaId}">
+      <colgroup><col style="width:4%"><col style="width:4%"><col style="width:20%"><col style="width:12%"><col style="width:11%"><col style="width:10%"><col style="width:8%"><col style="width:7%"><col style="width:5%"><col style="width:200px"></colgroup>
       ${capcalera()}
       <tbody>
         ${top100.map(f => construirFila(f, decadaId)).join('')}
@@ -169,7 +170,8 @@ function construirRànquing(metrica, contenidorId, label) {
     ${esEsp ? '' : `<th class="col-var" title="${pipT('Variació respecte al rànquing per espectadors','Variación respecto al ranking por espectadores')}">Var.</th>`}
   </tr></thead>`;
 
-  cont.innerHTML = `<table class="taula-ranking">
+  cont.innerHTML = `<table class="taula-ranking pip-cols-ranking">
+    ${esEsp ? '<colgroup><col style="width:7%"><col style="width:51%"><col style="width:26%"><col style="width:16%"></colgroup>' : '<colgroup><col style="width:6%"><col style="width:7%"><col style="width:46%"><col style="width:22%"><col style="width:11%"><col style="width:8%"></colgroup>'}
     ${thead}
     <tbody>
       ${top10.map((f,i) => fila(f,i)).join('')}
@@ -293,13 +295,13 @@ function construirRànquingDirectors() {
   cont1.innerHTML = `
     <h3 class="subtitol-ranking-gran">${pipT('Només films del Top 100','Solo films del Top 100')}</h3>
     <table class="taula-ranking" style="table-layout:fixed">
-      <colgroup><col style="width:6%"><col style="width:31%"><col style="width:17%"><col style="width:28%"><col style="width:11%"><col style="width:7%"></colgroup>
+      <colgroup><col style="width:6%"><col style="width:33%"><col style="width:17%"><col style="width:23%"><col style="width:13%"><col style="width:8%"></colgroup>
       <thead><tr>
         <th class="col-pos">#</th>
         <th>${pipT('Direcció','Dirección')}</th>
         <th class="col-center">${pipT('Núm. films','N.º de films')}</th>
-        <th class="col-num" style="text-align:right">${pipT('Espectadors acumulats','Espectadores acumulados')}</th>
-        <th class="col-num col-gris">${pipT('% total','% total')}</th>
+        <th class="col-num" style="text-align:right">${pipT('Espectadors','Espectadores')}</th>
+        <th class="col-num col-gris" style="text-align:right">${pipT('% total','% total')}</th>
         <th class="col-center">Films</th>
       </tr></thead>
       <tbody>
@@ -314,14 +316,14 @@ function construirRànquingDirectors() {
   cont2.innerHTML = `
     <h3 class="subtitol-ranking-gran">${pipT('De tots els films citats (Top 100 + context)','De todos los films citados (Top 100 + contexto)')}</h3>
     <table class="taula-ranking" style="table-layout:fixed">
-      <colgroup><col style="width:6%"><col style="width:7%"><col style="width:25%"><col style="width:17%"><col style="width:8%"><col style="width:30%"><col style="width:7%"></colgroup>
+      <colgroup><col style="width:6%"><col style="width:7%"><col style="width:30%"><col style="width:15%"><col style="width:9%"><col style="width:25%"><col style="width:8%"></colgroup>
       <thead><tr>
         <th class="col-pos">#</th>
         <th class="col-var">Var.</th>
         <th>${pipT('Direcció','Dirección')}</th>
         <th class="col-center">${pipT('Núm. films','N.º de films')}</th>
         <th class="col-center">Add.</th>
-        <th class="col-num" style="text-align:right">${pipT('Espectadors totals','Espectadores totales')}</th>
+        <th class="col-num" style="text-align:right">${pipT('Espectadors','Espectadores')}</th>
         <th class="col-center">Films</th>
       </tr></thead>
       <tbody>
@@ -483,8 +485,8 @@ function construirComparativaRankings() {
 
 function construirRànquings() {
   construirRànquing('espectadors', 'taula-espectadors', pipT('Espectadors','Espectadores'));
-  construirRànquing('penetracio',  'taula-penetracio',  pipT('Penetració','Penetración'));
-  construirRànquing('quota',       'taula-quota',       pipT('Quota de mercat','Cuota de mercado'));
+  construirRànquing('penetracio',  'taula-penetracio',  pipT('Penetr.','Penetr.'));
+  construirRànquing('quota',       'taula-quota',       pipT('Quota','Cuota'));
   construirRànquing('iic',         'taula-iic',         'IIC');
   construirComparativaRankings();
   construirRànquingDirectors();

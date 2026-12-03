@@ -26,9 +26,9 @@
 
     .notes-grup {
       border-top: 1px solid var(--color-linia);
-      padding-top: 28px;
+      padding-top: 48px;
       margin-bottom: 0;
-      padding-bottom: 40px;
+      padding-bottom: 24px;
     }
     .notes-grup:first-child {
       border-top: none;
@@ -125,6 +125,7 @@
       return base + path;
     };
   </script>
+<style id="pip-nav-colors">.navegacio .nav-link:not(.actiu){color:var(--color-text-suau)}.navegacio .nav-link:not(.actiu):hover{color:var(--color-text)}</style>
 </head>
 <body>
 
@@ -159,11 +160,9 @@
 
   <nav class="navegacio">
     <div class="navegacio-interior">
-      <a href="/" class="nav-link">Inici</a>
       <a href="part-i.html" class="nav-link">I — Públic</a>
       <a href="part-ii.html" class="nav-link">II — Prestigi</a>
       <a href="part-iii.html" class="nav-link">III — Anàlisi</a>
-      <a href="sobre.html" class="nav-link">Sobre el projecte</a>
     </div>
   </nav>
 
@@ -181,7 +180,7 @@
         <div class="nota"><p class="nota-text"><span class="biblio-author">Elsaesser, Thomas</span> (2005). <em><a href="https://www.jstor.org/stable/j.ctt46n11c" target="_blank" rel="noopener">European Cinema: Face to Face with Hollywood</a></em>. Amsterdam University Press. <a href="notes.html#n12" class="biblio-nota" title="Vegeu la nota 12">[12]</a></p></div>
         <div class="nota"><p class="nota-text"><span class="biblio-author">English, James F.</span> (2014). «<a href="https://doi.org/10.1016/B978-0-444-53776-8.00006-4" target="_blank" rel="noopener">The Economics of Cultural Awards</a>». Handbook of the Economics of Art and Culture, vol. 2, 119–143. <a href="notes.html#n8" class="biblio-nota" title="Vegeu la nota 8">[8]</a></p></div>
         <div class="nota"><p class="nota-text"><span class="biblio-author">Font, Domènec</span> (1976). <em><a href="https://dialnet.unirioja.es/servlet/libro?codigo=226528" target="_blank" rel="noopener">Del azul al verde: el cine español durante el franquismo</a></em>. Avance. <a class="biblio-nota" href="part-i.html#intro">Fonts i eines</a></p></div>
-        <div class="nota"><p class="nota-text"><span class="biblio-author">Gubern, Román; José Enrique Monterde; Julio Pérez Perucha; Esteve Riambau i Casimiro Torreiro</span> (1995). <em><a href="https://books.google.es/books?hl=es&amp;id=r2tZAAAAMAAJ" target="_blank" rel="noopener">Historia del cine español</a></em>. Cátedra. <a class="biblio-nota" href="part-i.html#intro">Fonts i eines</a></p></div>
+        <div class="nota"><p class="nota-text"><span class="biblio-author">Gubern, Román; José Enrique Monterde; Julio Pérez Perucha; Esteve Riambau i Casimiro Torreiro</span> (1995). <em><a href="https://www.catedra.com/libro/signo-e-imagen/historia-del-cine-espanol-roman-gubern-9788437625614/" target="_blank" rel="noopener">Historia del cine español</a></em>. Cátedra. <a class="biblio-nota" href="part-i.html#intro">Fonts i eines</a></p></div>
         <div class="nota"><p class="nota-text"><span class="biblio-author">José i Solsona, Carles</span> (2020). «<a href="https://www.upf.edu/web/opa/estudis/-/asset_publisher/IrXIFT9fCBC2/content/id/234533666/maximized" target="_blank" rel="noopener">Les sales de cinema als territoris de parla catalana. Catalunya. Segona part: Territori, població, controls de taquilla</a>». Observatori de la Producció Audiovisual, Universitat Pompeu Fabra. <a href="notes.html#n1" class="biblio-nota" title="Vegeu la nota 1">[1]</a></p></div>
         <div class="nota"><p class="nota-text"><span class="biblio-author">Maluquer de Motes, Jordi</span> (2008). «<a href="https://recyt.fecyt.es/index.php/IHE/article/view/70117" target="_blank" rel="noopener">El crecimiento moderno de la población de España de 1850 a 2001: una serie homogénea anual</a>». Investigaciones de Historia Económica, 4(10), 129–162. <a href="notes.html#n2" class="biblio-nota" title="Vegeu la nota 2">[2]</a></p></div>
         <div class="nota"><p class="nota-text"><span class="biblio-author">Mejón, Ana i Rubén Romero-Santos</span> (2025). «<a href="https://doi.org/10.5209/aris.102404" target="_blank" rel="noopener">La recepción del canon fílmico español en televisión. El caso de Historia de nuestro cine (Televisión Española, 2015-2018)</a>». Arte, Individuo y Sociedad, 37(4), 793–809. <a href="notes.html#n25" class="biblio-nota" title="Vegeu la nota 25">[25]</a></p></div>
@@ -270,9 +269,11 @@
     </div>
   </main>
 
-  <footer class="peu">
+  <button class="pip-complement-pujar" type="button" aria-label="Tornar a dalt" onclick="document.documentElement.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V4 M7 13L16 4L25 13"/></svg></button>
+  <div class="pip-sobre-peu" style="text-align:center;padding:0 24px 32px"><a href="sobre.html" style="color:#343434;font-size:.9rem;line-height:1.45;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">Sobre el projecte</a></div>
+<footer class="peu">
     <div class="peu-interior">
-      <span>© 2026 Marc Prades · <a href="legal.html">Avís legal</a> · <a href="legal.html#privacitat">Privacitat</a> · <a href="legal.html#propietat">Llicència CC BY-NC 4.0</a> · <a href="legal.html#fotografies">Fotografies</a></span>
+      <span>© 2026 Marc Prades · <a href="legal.html">Avís legal</a> · <a href="legal.html#privacitat">Privacitat</a> · <a href="legal.html#propietat">Llicència CC BY-NC 4.0</a></span>
       <span><a href="https://publiciprestigi.substack.com" target="_blank" rel="noopener">publiciprestigi.substack.com</a></span>
     </div>
   </footer>

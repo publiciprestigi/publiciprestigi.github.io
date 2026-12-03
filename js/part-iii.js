@@ -639,7 +639,7 @@ function construirSegonCercle() {
     return `<tr style="background:${bg};border-bottom:2px solid #fff">
       <td class="col-pos">${i+18}</td>
       <td>${titolFilm(f)}</td>
-      <td class="col-subtil">${f.director}</td>
+      <td class="col-subtil">${f.titol === "Planet 51" ? pip3T("J. Blanco, J. Abad i M. Martínez", "J. Blanco, J. Abad y M. Martínez") : f.director}</td>
       <td>${celFestival(f)}</td>
       <td>${celAcademies(f)}</td>
       <td class="col-num col-subtil">${fmt(f.espectadors)}</td>
@@ -1152,7 +1152,7 @@ function construirTaulesAutorIndustrial() {
       const top = pos ? '#'+pos : filmPartI?.pos_decade ? filmPartI.pos_decade+'a als '+filmPartI.decada : '—';
       const factor = f.x<1984?1:f.x<1990?3:f.x<1995?2.5:f.x<=2005?2.15:f.x<=2019?2.5:3.25;
       const iaaValor = esp*factor;
-      const iaa = f.titol === 'La sociedad de la nieve' ? '—' :
+      const iaa = f.titol === 'La sociedad de la nieve' ? '— <sup><a href="notes.html#n23">[23]</a></sup>' :
         iaaValor >= 1e6 ? '~'+(iaaValor/1e6).toFixed(2).replace('.',',')+'M' :
         '~'+fmt(Math.round(iaaValor));
       const bg = COLORS_DEC_GLOBAL[getDecada(f.x)] || '#fff';

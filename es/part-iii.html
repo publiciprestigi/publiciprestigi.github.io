@@ -12,7 +12,7 @@
 <title>Parte III — Análisis · Públic i Prestigi</title>
 <link href="../css/estil.css?v=20261017taulesDireccio5" rel="stylesheet"/>
 <link href="../css/textos-extra.css" rel="stylesheet"/>
-<link href="../css/capcalera-subscripcio.css?v=20261014b" rel="stylesheet"/>
+<link href="../css/capcalera-subscripcio.css?v=20261130peusfoto" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
@@ -99,13 +99,15 @@ body.pip-en-portada .nav-seccions { display: none; }
 </style><!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0397de98e87d437fab4adad72842a7c8"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<link href="../css/article-editorial.css?v=20261130pujar4" rel="stylesheet"/>
+<style id="pip-nav-colors">.navegacio .nav-link:not(.actiu){color:var(--color-text-suau)}.navegacio .nav-link:not(.actiu):hover{color:var(--color-text)}.navegacio .nav-link.actiu[href="part-i.html"]{color:#2a5582;border-bottom-color:#2a5582}.navegacio .nav-link.actiu[href="part-ii.html"]{color:#9B2335;border-bottom-color:#9B2335}.navegacio .nav-link.actiu[href="part-iii.html"]{color:#5a4a8a;border-bottom-color:#5a4a8a}</style>
 </head>
-<body class="amb-sidebar part-iii">
+<body class="amb-sidebar part-iii pip-editorial">
 <!-- ── Capçalera CA ── -->
 <header class="capcalera capcalera-v2">
 <div class="capcalera-interior">
 <div class="capcalera-esquerra">
-<button aria-label="Menú" class="btn-hamburguesa" onclick="toggleDrawer()">
+<button aria-label="Menú" class="btn-hamburguesa" aria-controls="drawer" aria-expanded="false" onclick="toggleDrawer()">
 <span></span><span></span><span></span>
 </button>
 <a class="capcalera-versio" href="versions.html" id="versio-label">Versión 1.2 (1965–2025)</a>
@@ -127,11 +129,9 @@ body.pip-en-portada .nav-seccions { display: none; }
 </header>
 <nav class="navegacio">
 <div class="navegacio-interior">
-<a class="nav-link" href="/es/">Inicio</a>
 <a class="nav-link" href="part-i.html">I — Público</a>
 <a class="nav-link" href="part-ii.html">II — Prestigio</a>
 <a class="nav-link actiu" href="part-iii.html">III — Análisis</a>
-<a class="nav-link" href="sobre.html">Sobre el proyecto</a>
 </div>
 </nav>
 <div class="layout-sidebar">
@@ -158,15 +158,18 @@ body.pip-en-portada .nav-seccions { display: none; }
 <main class="contingut-sidebar">
 <div class="titol-sticky">
 <p class="titol-sticky-sup" id="titol-sup"></p>
-<h1 id="titol-principal"></h1>
+<div class="pip-editorial-titol-fila"><details class="pip-editorial-menu"><summary aria-label="Índice de capítulos" title="Índice de capítulos"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav class="pip-editorial-menu-panel" aria-label="Índice de la parte"><p class="pip-editorial-menu-titol">III — Análisis</p><ul><li><a href="#doble-corona" data-editorial-desti="doble-corona">La doble corona</a></li>
+<li><a href="#bretxa" data-editorial-desti="bretxa">Evolución de la brecha festivales vs. público</a></li>
+<li><a href="#caza-alcarras" data-editorial-desti="caza-alcarras"><i>La caza</i> vs. <i>Alcarràs</i></a></li>
+<li><a href="#lleis" data-editorial-desti="lleis">Ventanas, leyes y tecnología</a></li>
+<li><a href="#generacions" data-editorial-desti="generacions">Saura, Almodóvar y la generación actual</a></li>
+<li><a href="#autor-industrial" data-editorial-desti="autor-industrial">Modelo de autor industrial</a></li>
+<li><a href="#mapa-canon" data-editorial-desti="mapa-canon">El mapa del canon</a></li>
+<li><a href="#bunuel-mercat" data-editorial-desti="bunuel-mercat">Buñuel y el segundo mercado</a></li>
+<li><a href="#conclusions" data-editorial-desti="conclusions">De las métricas a las paradojas</a></li></ul><div class="pip-editorial-menu-complement"><a href="notes.html">Notas</a><a href="bibliografia.html">Bibliografía</a></div></nav></details><h1 id="titol-principal"></h1></div>
 </div>
 <!-- Nova pàgina d’entrada editorial (prova) -->
-<section class="seccio-contingut pip-entrada" id="seccio-portada">
-<div class="pip-entrada-article text-md"><p class="pip-entrada-preguntes">¿Qué revela la coincidencia entre público y prestigio? ¿Hasta qué punto el cine de autor se ha alejado del gran público? ¿Qué ocurre cuando las salas ya no explican todo el impacto de una película? ¿Cómo ha cambiado la manera de llegar al público con cada nueva generación de cineastas? ¿Cómo cambian el mercado, la memoria y el canon cuando también cambian las formas de ver cine?</p><p class="pip-entrada-final"></p></div>
-<div class="pip-entrada-cta">
-<button class="nav-seccio-btn pip-entrada-enllac" data-desti="doble-corona" type="button"><span class="pip-nav-part">PARTE III</span><span class="pip-nav-titol">Empezar →</span></button>
-</div>
-</section>
+
 <div class="seccio-contingut" id="seccio-doble-corona">
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-iii/doble-corona"></div>
 <div class="text-md" data-bloc="intro-grafic" data-text="part-iii/doble-corona"></div>
@@ -238,6 +241,7 @@ body.pip-en-portada .nav-seccions { display: none; }
 </style>
 </div>
 <div class="seccio-contingut" id="seccio-bretxa">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="../img/querejeta-saura.jpg" alt="Dos cineastas al aire libre" loading="lazy" decoding="async" style="object-position:center 20%"><figcaption>Elías Querejeta y Carlos Saura [Archivo personal de Carlos Saura / <a href="https://www.eldiario.es/cultura/cine/caza-aniversario-saura-censura_1_3757325.html" target="_blank" rel="noopener">elDiario.es</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-iii/bretxa"></div>
 <div id="taula-bretxa"></div>
 
@@ -336,6 +340,7 @@ body.pip-en-portada .nav-seccions { display: none; }
 <div class="text-md" data-bloc="post-grafic1" data-text="part-iii/bretxa" style="margin-top:28px"></div>
 </div>
 <div class="seccio-contingut" id="seccio-caza-alcarras">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="../img/simon-zamora.jpg" alt="María Zamora y Carla Simón" loading="lazy" decoding="async" style="object-position:center 25%"><figcaption>María Zamora y Carla Simón con el Oso de Oro por <i>Alcarràs</i>, 2022 [<a href="https://www.berlinale.de/en/archive/photos-videos/photos.html/f=competition/t=boulevard/y=2022/o=desc/p=1/rp=40?l=138379" target="_blank" rel="noopener">Archivo del Festival de Berlín</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-iii/caza-alcarras"></div>
 <div id="taula-caza-comparativa"></div>
 <div class="text-md text-md-comentari" data-bloc="comentari-taula" data-text="part-iii/caza-alcarras" style="border-top:none;padding-top:0;margin-top:28px"></div>
@@ -368,6 +373,7 @@ body.pip-en-portada .nav-seccions { display: none; }
 <div class="text-md text-md-comentari" data-bloc="conclusio" data-text="part-iii/lleis"></div>
 </div>
 <div class="seccio-contingut" id="seccio-generacions">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="../img/pedro-laxe.jpg" alt="Pedro Almodóvar y Oliver Laxe" loading="lazy" decoding="async" style="object-position:center 45%"><figcaption>Pedro Almodóvar y Oliver Laxe en el Museo Reina Sofía, 2025 [Agustín Almodóvar / <a href="https://www.instagram.com/agustin_almodovar_oficial/p/DSVlXj7DbH-/" target="_blank" rel="noopener">Instagram</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-iii/dues-generacions"></div>
 <div class="text-md text-md-intermedi" data-bloc="bloc-saura" data-text="part-iii/dues-generacions"></div>
 <div id="taula-saura"></div>
@@ -396,6 +402,7 @@ body.pip-en-portada .nav-seccions { display: none; }
 </div>
 </div>
 <div class="seccio-contingut" id="seccio-autor-industrial">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="../img/bayona-serra.jpg" alt="J. A. Bayona y Albert Serra" loading="lazy" decoding="async" style="object-position:center 50%"><figcaption>J. A. Bayona y Albert Serra en los cines Verdi de Barcelona, 2024 [Pere Virgili / <a href="https://www.ara.cat/cultura/cinema/albert-serra-sociedad-nieve-carn-brasa-bayona_1_4902168.html" target="_blank" rel="noopener">ARA</a>]</figcaption></figure>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-iii/autor-industrial"></div>
 <div class="text-md text-md-intermedi" data-bloc="bloc-iglesia" data-text="part-iii/autor-industrial"></div>
 <div id="taula-ai-iglesia"></div>
@@ -433,7 +440,7 @@ body.pip-en-portada .nav-seccions { display: none; }
 <div class="text-md text-md-intermedi" data-bloc="nucli" data-text="part-iii/mapa-canon"></div>
 <div class="text-md text-md-intermedi" data-bloc="intermedis" data-text="part-iii/mapa-canon"></div>
 <div class="text-md text-md-intermedi" data-bloc="extrems" data-text="part-iii/mapa-canon"></div>
-<div class="text-md text-md-intermedi" data-bloc="tancament" data-text="part-iii/mapa-canon" style="border-top:1px solid #e0e0e0; padding-top:20px; margin-top:24px"></div>
+<div class="text-md text-md-comentari" data-bloc="tancament" data-text="part-iii/mapa-canon" style="padding-top:36px"></div>
 </div>
 <template id="bunuel-mini-comentari-trajectories"><div aria-label="Media de espectadores por película: Buñuel 0,80 milions; Berlanga 0,84 milions; Bardem 0,92 milions" class="pip-mini-mercats pip-mini-directors" role="img">
 <p class="pmm-context">Media de espectadores por película</p>
@@ -452,6 +459,7 @@ body.pip-en-portada .nav-seccions { display: none; }
 <div class="pmm-row"><span class="pmm-country">FR</span><div class="pmm-track"><span class="pmm-bar fr" style="width:85.96%"></span></div><span class="pmm-value">15,38M</span></div>
 </div></template>
 <div class="seccio-contingut" id="seccio-bunuel-mercat">
+<figure class="pip-editorial-visual pip-editorial-foto"><img src="../img/bunuel.jpg" alt="Luis Buñuel y Hollywood" loading="lazy" decoding="async" style="object-position:center 20%"><figcaption>Luis Buñuel con la plana mayor de Hollywood en casa de George Cukor, Beverly Hills, 1972 [Marv Newton]</figcaption></figure>
 <div class="text-md text-md-intro" data-bunuel-bloc="intro">
 <!-- Text únic al fitxer textos/part-iii/bunuel-mercat.md -->
 </div>
@@ -1325,12 +1333,18 @@ body.pip-en-portada .nav-seccions { display: none; }
 <div class="nav-seccions">
 <button class="nav-seccio-btn" id="btn-anterior" onclick="navegarAnterior()"></button>
 <button class="nav-seccio-btn" id="btn-seguent" onclick="navegarSeguent()"></button>
-<button class="pip-nav-pujar" type="button" onclick="document.documentElement.scrollTo({top:0,behavior:'smooth'})">↑ Volver arriba</button>
+<nav class="pip-editorial-index" aria-label="Índice de la parte">
+
+
+<div class="pip-editorial-fletxes"><a id="pip-editorial-ant" aria-label="Anterior" hidden>←</a><a id="pip-editorial-seg" aria-label="Siguiente" hidden>→</a></div>
+</nav>
 </div>
 </main></div>
+<button class="pip-complement-pujar" type="button" aria-label="Volver arriba" onclick="document.documentElement.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V4 M7 13L16 4L25 13"/></svg></button>
+<div class="pip-sobre-peu" style="text-align:center;padding:0 24px 32px"><a href="sobre.html" style="color:#343434;font-size:.9rem;line-height:1.45;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px">Sobre el proyecto</a></div>
 <footer class="peu">
 <div class="peu-interior">
-<span>© 2026 Marc Prades · <a href="legal.html">Aviso legal</a> · <a href="legal.html#privacitat">Privacidad</a> · <a href="legal.html#propietat">Licencia CC BY-NC 4.0</a> · <a href="legal.html#fotografies">Fotografías</a></span>
+<span>© 2026 Marc Prades · <a href="legal.html">Aviso legal</a> · <a href="legal.html#privacitat">Privacidad</a> · <a href="legal.html#propietat">Licencia CC BY-NC 4.0</a></span>
 <span><a href="https://publiciprestigi.substack.com" rel="noopener" target="_blank">publiciprestigi.substack.com</a></span>
 </div>
 </footer>
@@ -1369,7 +1383,6 @@ body.pip-en-portada .nav-seccions { display: none; }
 </div>
 <script>
     const seccions = [
-      { id: 'portada', titol: 'Parte III — Análisis', sup: 'Cruces, comparativas e interpretaciones' },
       { id: 'doble-corona', titol: 'La doble corona',                           sup: 'Cruces, comparativas e interpretaciones' },
       { id: 'bretxa',       titol: 'Evolución de la brecha festivales vs. público', sup: 'Cruces, comparativas e interpretaciones' },
       { id: 'caza-alcarras',      titol: 'La caza vs. Alcarràs',  titolHTML: '<em>La caza</em> vs. <em>Alcarràs</em>',  sup: 'Cruces, comparativas e interpretaciones' },
@@ -1417,6 +1430,7 @@ body.pip-en-portada .nav-seccions { display: none; }
       };
       pintaBoto(btnAnt, destAnt, 'ant');
       pintaBoto(btnSeg, destSeg, 'seg');
+      pipEditorialActualitza(idx, destAnt, destSeg);
 
 
       document.querySelector('.contingut-sidebar').scrollTop = 0;
@@ -1473,6 +1487,47 @@ body.pip-en-portada .nav-seccions { display: none; }
       }
     }
 
+    function pipEditorialActualitza(idx, destAnt, destSeg) {
+      const current = seccions[idx].id;
+      document.querySelector('.pip-editorial-menu').open = false;
+      document.querySelectorAll('.pip-editorial-menu-panel [data-editorial-desti]').forEach(a => {
+        if(a.dataset.editorialDesti === current) a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      });
+      const pinta = (id, dest, section, label) => {
+        const a = document.getElementById(id);
+        a.hidden = !dest;
+        if (!dest) { a.removeAttribute('href'); return; }
+        a.href = dest.url || (section.id === 'portada' ? window.location.pathname : '#' + section.id);
+        a.title = label + ': ' + dest.titol;
+        a.setAttribute('aria-label', a.title);
+        const item = section && document.querySelector('.pip-editorial-menu-panel [data-editorial-desti="' + section.id + '"]');
+        const nom = item ? item.textContent : dest.titol;
+        const etiqueta = document.createElement('span');
+        etiqueta.className = 'pip-editorial-nav-label';
+        etiqueta.textContent = label;
+        const titol = document.createElement('span');
+        titol.textContent = id.endsWith('-ant') ? '← ' + nom : nom + ' →';
+        a.replaceChildren(etiqueta, titol);
+      };
+      pinta('pip-editorial-ant', destAnt, seccions[idx-1], 'Anterior');
+      pinta('pip-editorial-seg', destSeg, seccions[idx+1], 'Siguiente');
+    }
+    document.querySelectorAll('.pip-editorial-menu-panel [data-editorial-desti]').forEach(a => {
+      a.addEventListener('click', e => {
+        if(e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const idx = seccions.findIndex(s => s.id === a.dataset.editorialDesti);
+        if(idx >= 0) mostraSeccio(idx);
+      });
+    });
+    ['ant','seg'].forEach(dir => {
+      document.getElementById('pip-editorial-'+dir).addEventListener('click',e => {
+        if(e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if(dir === 'ant') navegarAnterior(); else navegarSeguent();
+      });
+    });
     function navegarAnterior() { if (actual > 0) mostraSeccio(actual - 1); else if (document.getElementById('btn-anterior').dataset.enllac) location.href = document.getElementById('btn-anterior').dataset.enllac; }
     function navegarSeguent() { if (actual < seccions.length - 1) mostraSeccio(actual + 1); else if (document.getElementById('btn-seguent').dataset.enllac) location.href = document.getElementById('btn-seguent').dataset.enllac; }
 
@@ -1511,18 +1566,8 @@ body.pip-en-portada .nav-seccions { display: none; }
       const hash = hashRaw === 'bunuel-franca' ? 'bunuel-mercat' : hashRaw;
       const idx = hash ? seccions.findIndex(s => s.id === hash) : 0;
       if (idx >= 0) {
-        actual = idx;
-        const s = seccions[idx];
-        document.querySelectorAll('.seccio-contingut').forEach(el => el.style.display = 'none');
-        document.getElementById('seccio-' + s.id).style.display = 'block';
-        document.getElementById('titol-sup').textContent = s.sup;
-      document.body.classList.toggle('pip-en-portada', s.id === 'portada');
-        document.getElementById('titol-principal').innerHTML = s.titolHTML || s.titol;
-        document.querySelectorAll('.sidebar-link').forEach(a => a.classList.remove('actiu'));
-        const lnk = document.querySelector('.sidebar-link[data-seccio="' + s.id + '"]');
-        if (lnk) lnk.classList.add('actiu');
-        document.documentElement.scrollTop = 0;
-        document.querySelector('.contingut-sidebar').scrollTop = 0;
+        window.__pipInicioalitzantEntrada = true;
+        try { mostraSeccio(idx); } finally { window.__pipInicioalitzantEntrada = false; }
       }
     });
 
@@ -2114,6 +2159,8 @@ body.pip-en-portada .nav-seccions { display: none; }
       const obert = drawer.classList.toggle('obert');
       overlay.classList.toggle('obert', obert);
       document.body.style.overflow = obert ? 'hidden' : '';
+      const trigger = document.querySelector('.btn-hamburguesa');
+      if (trigger) trigger.setAttribute('aria-expanded', String(obert));
     }
     function toggleDrawerSeccio(id) {
       document.getElementById(id).classList.toggle('obert');
@@ -2125,33 +2172,7 @@ body.pip-en-portada .nav-seccions { display: none; }
     }
   </script>
 <script src="../js/idioma.js"></script>
-<script id="pip-entrada-md-loader">
-/* Textos de les entradas I, II i III: un únic Markdown compartit. */
-(async function () {
-  const part = document.body.classList.contains('part-iii') ? 'iii' :
-               document.body.classList.contains('part-ii') ? 'ii' : 'i';
-  const entrada = document.getElementById('seccio-portada');
-  if (!entrada) return;
-  try {
-    const resposta = await fetch(pipPath('es/textos/introduccions-parts.md'));
-    if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
-    const md = await resposta.text();
-    function bloc(tipus) {
-      const inici = '<!-- ' + part + ':' + tipus + ' -->';
-      const fi = '<!-- fi:' + part + ':' + tipus + ' -->';
-      const a = md.indexOf(inici), b = md.indexOf(fi, a + inici.length);
-      if (a < 0 || b < 0) throw new Error('Bloc absent: ' + part + '/' + tipus);
-      return md.slice(a + inici.length, b).trim();
-    }
-    for (const tipus of ['preguntes', 'final']) {
-      const desti = entrada.querySelector('.pip-entrada-' + tipus);
-      if (desti) desti.innerHTML = marked.parse(bloc(tipus)).trim().replace(/^<p>/, '').replace(/<\/p>$/, '');
-    }
-  } catch (error) {
-    console.error('No s’ha pogut carregar el Markdown de les introduccions. Es conserva el text de reserva.', error);
-  }
-})();
-</script>
+
 <script>
 (function () {
   const el = document.querySelector('#grafic-bunuel-franca-bloc .bf-mobile-scroll');
@@ -2173,6 +2194,9 @@ body.pip-en-portada .nav-seccions { display: none; }
   window.addEventListener('resize', actualitza, {passive:true});
   requestAnimationFrame(actualitza);
 })();
+</script>
+<script>
+(function(){const menu=document.querySelector('.pip-editorial-menu');document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});})();
 </script>
 </body>
 </html>

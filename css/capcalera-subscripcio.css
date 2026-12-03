@@ -572,3 +572,106 @@
   height: 150px;
   box-sizing: border-box;
 }
+
+
+/* Prova editorial: capçalera única i mapa global. */
+body.pip-global-ready .navegacio {display:none!important}
+body.pip-global-ready.pip-editorial .pip-editorial-menu {display:none!important}
+body.pip-global-ready.pip-editorial .pip-editorial-titol-fila {display:block}
+body.pip-global-ready .capcalera-v2 .btn-hamburguesa {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:32px;height:36px;padding:4px;border:0;background:transparent;cursor:pointer;flex-shrink:0;margin-right:12px;color:var(--color-text-suau)}
+/* Una sola icona vectorial, amb tres traços idèntics i equidistants. */
+body.pip-global-ready .capcalera-v2 .btn-hamburguesa span {display:none}
+body.pip-global-ready .capcalera-v2 .btn-hamburguesa::before {
+  content:""; display:block; flex:none; width:20px; height:20px;
+  background:center / 20px 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M1.5 4H18.5 M1.5 10H18.5 M1.5 16H18.5' stroke='%23363737' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+body.pip-global-open .capcalera {top:0!important}
+.pip-global-map[hidden] {display:none!important}
+.pip-global-map {position:absolute;top:100%;left:0;right:0;background:var(--color-fons);border-bottom:1px solid var(--color-linia);max-height:calc(100vh - 76px);overflow:auto;overscroll-behavior:contain;z-index:101}
+.pip-global-inner {max-width:1120px;margin:0 auto;padding:24px 24px 28px}
+.pip-global-map .inici-destacats-cap {display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+.pip-global-map h2 {font-size:1.05rem;font-weight:600;margin:0}
+.pip-global-close {border:0;background:none;color:var(--color-text-suau);font:inherit;font-size:1.5rem;cursor:pointer;padding:0 8px}
+.pip-global-map .inici-mapa-graella {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.pip-global-map .inici-mapa-part {border-top:2px solid var(--part-accent);padding-top:12px;min-width:0}
+.pip-global-map h3 {font-size:1rem;font-weight:600;margin:0 0 18px}
+.pip-global-map h3 a {color:var(--part-accent);text-decoration:none}
+.pip-global-map ul {list-style:none;margin:0;padding:0}
+.pip-global-map li a,.pip-global-intro {display:block;color:var(--color-text);text-decoration:none;font-size:.82rem;line-height:1.45;padding:4px 0}
+.pip-global-map .inici-mapa-grup + .inici-mapa-grup {margin-top:0}
+.pip-global-map a:hover {text-decoration:underline;color:var(--part-accent,var(--color-text))}
+.pip-global-map a[data-current] {color:var(--part-accent,var(--color-text));font-weight:700;text-decoration:none}
+.pip-global-map a[data-current]:hover {text-decoration:underline;text-underline-offset:3px}
+.pip-global-map .inici-mapa-complement {display:flex;justify-content:center;gap:22px;margin-top:18px;padding-top:15px;border-top:1px solid var(--color-linia);font-size:.82rem}
+.pip-global-map .inici-mapa-complement a {color:var(--color-text-suau);text-decoration:none}
+.pip-global-tools {display:none}
+body.pip-global-ready.pip-editorial .titol-sticky {padding-top:40px;margin-bottom:28px}
+body.pip-global-ready.pip-editorial .titol-sticky-sup {font-weight:600;margin-bottom:12px}
+body.pip-global-ready.pip-editorial .pip-editorial-foto {margin-bottom:36px}
+body.pip-global-ready.pip-editorial .pip-entrada .pip-entrada-article {margin-top:0}
+body.pip-global-ready.pag-inici .inici-portada .inici-antetitol {font-weight:600}
+body.pip-global-ready.pag-inici .inici-portada-cataleg .inici-hero-centrat .inici-antetitol {margin-bottom:16px!important}
+@media(max-width:900px){
+ .pip-global-map {max-height:calc(100vh - 52px)}
+ body.pip-global-ready .capcalera-v2 .btn-hamburguesa {margin-right:0}
+ body.pip-global-ready.pip-editorial .titol-sticky {padding-top:28px;margin-bottom:24px}
+ body.pip-global-ready.pip-editorial .pip-editorial-foto {margin-bottom:28px}
+ .pip-global-tools {display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px;align-items:center;font-size:.8rem}
+ .pip-global-tools button {font:inherit;border:0;background:none;color:var(--color-text);cursor:pointer;text-decoration:underline}
+ .pip-global-lang {display:flex;gap:8px}
+ .pip-global-version {color:var(--color-text-suau)}
+}
+@media(max-width:600px){.pip-global-map .inici-mapa-graella{grid-template-columns:1fr;gap:24px}.pip-global-inner{padding:20px}.pip-global-map li a,.pip-global-intro{padding:7px 0}}
+
+/* Tancament editorial: eix central dels enllaços de final de pàgina. */
+body.pip-editorial .nav-seccions .pip-nav-pujar {justify-self:center;text-align:center;}
+.pip-sobre-peu {padding-bottom:44px!important;}
+
+
+/* Peus de fotografia editorials. La proporció s'aplica a la imatge, no al conjunt. */
+body.pip-editorial figure.pip-editorial-foto {aspect-ratio:auto;overflow:visible}
+body.pip-editorial figure.pip-editorial-foto > img {width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border-radius:3px}
+body.pip-editorial figure.pip-editorial-foto > figcaption {margin:20px 0 0;padding:0;font-size:.72rem;font-weight:400;line-height:1.45;color:#757575;text-align:left}
+body.pip-global-ready.pip-editorial figure.pip-editorial-foto {margin-bottom:36px}
+@media(max-width:900px){body.pip-editorial figure.pip-editorial-foto > figcaption {margin-top:16px}body.pip-global-ready.pip-editorial figure.pip-editorial-foto {margin-bottom:32px}}
+
+/* Capçalera persistent compartida. */
+body.pip-global-ready .capcalera {top:0;}
+/* Mateixes dimensions que el pictograma de portada. */
+.capcalera-v2 .capcalera-logo-picto {width:48px;height:48px;display:flex;align-items:center;justify-content:center;}
+.capcalera-v2 .capcalera-logo-picto img {width:42px;height:42px;display:block;object-fit:contain;}
+@media(max-width:900px){
+  .capcalera-v2 .capcalera-logo-picto {width:38px;height:38px;}
+  .capcalera-v2 .capcalera-logo-picto img {width:34px;height:34px;}
+}
+@media(max-width:520px){
+  .capcalera-v2 .capcalera-logo:not(.capcalera-logo-picto) {background-image:url("../img/picto-pip.png");background-size:34px 34px;}
+}
+
+
+/* Prova: durant la lectura només queda el menú, al mateix lloc.
+   La capçalera conserva la geometria per evitar salts de contingut. */
+@media(min-width:1101px){
+  body.pip-global-ready.pip-reading-scroll:not(.pip-global-open) .capcalera-v2 {
+    background:transparent;
+    border-bottom-color:transparent;
+    pointer-events:none;
+  }
+  body.pip-global-ready.pip-reading-scroll:not(.pip-global-open) .capcalera-v2 .capcalera-interior {
+    visibility:hidden;
+  }
+  body.pip-global-ready.pip-reading-scroll:not(.pip-global-open) .capcalera-v2 .btn-hamburguesa {
+    visibility:visible;
+    pointer-events:auto;
+    background:var(--color-fons);
+    border-radius:4px;
+  }
+}
+
+/* Indicador discret de novetat, amb el verd de la versió 1.2. */
+.pip-novetat-final { white-space:nowrap; }
+.pip-novetat-punt { display:inline-block; width:7px; height:7px; margin-left:7px; border-radius:50%; background:#2a7a3b; vertical-align:middle; }
+.pip-novetat-punt.actualitzat { background:#c8c8c8; }
+
+/* Els enllaços dels peus de fotografia hereten el color del crèdit. */
+body.pip-editorial figure.pip-editorial-foto > figcaption a { color:inherit; }

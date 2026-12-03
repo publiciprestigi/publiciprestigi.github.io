@@ -1,0 +1,124 @@
+/* Prova editorial a un únic capítol. No afecta altres seccions. */
+body.pip-prova-article .layout-sidebar { display:block; }
+body.pip-prova-article .layout-sidebar > .sidebar { display:none; }
+body.pip-prova-article .contingut-sidebar {
+  width:100%; max-width:calc(var(--amplada-text) + 48px);
+  margin:0 auto; padding:0 24px 56px;
+}
+body.pip-prova-article .titol-sticky {
+  position:static; padding:40px 0 0; margin:0 0 24px;
+}
+body.pip-prova-article .seccio-contingut,
+body.pip-prova-article .nav-seccions { margin-left:auto; margin-right:auto; }
+body.pip-prova-article .pip-prova-article-foto {
+  width:100%; aspect-ratio:16 / 9; overflow:hidden;
+  margin:0 0 30px; border-radius:3px;
+}
+body.pip-prova-article .pip-prova-article-foto img {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+.pip-prova-article-index[hidden] { display:none!important; }
+body.pip-prova-article .pip-prova-article-index {
+  grid-column:1 / -1; border-top:2px solid #5a4a8a;
+  margin-top:26px; padding-top:17px;
+}
+body.pip-prova-article .pip-prova-article-index h2 {
+  font-size:1.05rem; font-weight:600; margin:0 0 23px;
+}
+body.pip-prova-article .pip-prova-article-index h2 a {
+  display:flex; justify-content:space-between; gap:16px;
+  color:#5a4a8a; text-decoration:none;
+}
+body.pip-prova-article .pip-prova-article-index ul { list-style:none; padding:0; margin:0; }
+body.pip-prova-article .pip-prova-article-index li { margin:0; padding:0; border-bottom:1px solid var(--color-linia); }
+body.pip-prova-article .pip-prova-article-index li a {
+  display:block; padding:8px 0; font-size:.84rem; line-height:1.5; text-decoration:none;
+}
+body.pip-prova-article .pip-prova-article-index li a:hover { color:#5a4a8a; text-decoration:underline; }
+body.pip-prova-article .pip-prova-article-index a[aria-current="page"] { color:#5a4a8a; font-weight:600; }
+@media(max-width:900px) {
+  body.pip-prova-article .contingut-sidebar { padding:0 20px 40px; }
+  body.pip-prova-article .titol-sticky { padding:24px 0 0; margin-bottom:18px; }
+  body.pip-prova-article .pip-prova-article-foto { margin-bottom:23px; }
+  body.pip-prova-article .pip-prova-article-index { margin-top:12px; }
+}
+
+/* Segona prova: índex contextual, sense duplicar la navegació final. */
+.pip-prova-menu { display:none; }
+body.pip-prova-article .pip-prova-titol-fila { display:flex; align-items:baseline; gap:12px; position:relative; }
+body.pip-prova-article .pip-prova-menu { display:block; flex:0 0 auto; position:relative; align-self:center; }
+body.pip-prova-article .pip-prova-menu summary {
+  display:flex; align-items:center; justify-content:center;
+  width:28px; height:32px; list-style:none; cursor:pointer;
+  color:var(--color-text-suau);
+}
+body.pip-prova-article .pip-prova-menu summary::-webkit-details-marker { display:none; }
+body.pip-prova-article .pip-prova-menu summary:hover,
+body.pip-prova-article .pip-prova-menu[open] summary { color:#5a4a8a; }
+body.pip-prova-article .pip-prova-menu-panel {
+  position:absolute; top:calc(100% + 10px); left:0; z-index:25;
+  width:280px; max-width:calc(100vw - 40px);
+  max-height:min(65vh,540px); overflow:auto;
+  background:var(--color-fons); border:1px solid var(--color-linia);
+  box-shadow:0 4px 16px rgba(0,0,0,.07); padding:15px 0;
+}
+body.pip-prova-article .pip-prova-menu-titol {
+  font-size:.8rem; font-weight:600; color:#5a4a8a;
+  margin:0 16px 12px; padding-bottom:9px; border-bottom:1px solid var(--color-linia);
+}
+body.pip-prova-article .pip-prova-menu-panel ul { list-style:none; margin:0; padding:0; }
+body.pip-prova-article .pip-prova-menu-panel a {
+  display:block; font-size:.85rem; line-height:1.4; padding:6px 16px;
+  color:var(--color-text-suau); text-decoration:none; border-left:2px solid transparent;
+}
+body.pip-prova-article .pip-prova-menu-panel a:hover { color:var(--color-text); background:#f5f5f5; }
+body.pip-prova-article .pip-prova-menu-panel a[aria-current="page"] {
+  color:var(--color-text); border-left-color:var(--color-text); background:#f5f5f5; font-weight:600;
+}
+body.pip-prova-article .pip-prova-menu-complement { border-top:1px solid var(--color-linia); margin-top:12px; padding-top:9px; }
+/* La taula manté l'amplada de dades original i creix simètricament. */
+body.pip-prova-article #taula-caza-comparativa {
+  position:relative; left:50%; transform:translateX(-50%);
+  width:max-content; max-width:calc(100vw - 48px); overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+body.pip-prova-article #taula-caza-comparativa > table { margin-left:auto; margin-right:auto; }
+body.pip-prova-article .nav-seccions > #btn-anterior,
+body.pip-prova-article .nav-seccions > #btn-seguent { display:none; }
+body.pip-prova-article .nav-seccions { padding-top:0; margin-top:48px; }
+body.pip-prova-article .nav-seccions::before { display:none; }
+body.pip-prova-article .pip-prova-article-index { margin-top:0; }
+body.pip-prova-article .pip-prova-index-cap {
+  display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:23px;
+}
+body.pip-prova-article .pip-prova-index-cap h2 { color:#5a4a8a; margin:0; }
+body.pip-prova-article .pip-prova-index-fletxes { display:flex; gap:20px; align-items:center; }
+body.pip-prova-article .pip-prova-index-fletxes a {
+  font-size:1.2rem; line-height:1; color:#5a4a8a; text-decoration:none;
+  display:inline-flex; align-items:center; justify-content:center; min-width:28px; min-height:32px;
+}
+body.pip-prova-article .pip-prova-index-fletxes a:hover { opacity:.65; }
+@media(min-width:901px) {
+  body.pip-prova-article .capcalera-v2 .btn-hamburguesa { display:none; }
+}
+@media(max-width:900px) {
+  body.pip-prova-article #taula-caza-comparativa { max-width:calc(100vw - 40px); }
+}
+
+/* Tercera prova: el menú ocupa el marge esquerre, no la columna de lectura. */
+@media(min-width:901px) {
+  body.pip-prova-article .pip-prova-titol-fila { display:block; }
+  body.pip-prova-article .pip-prova-menu {
+    position:absolute; right:calc(100% + 20px); top:0;
+  }
+}
+@media(min-width:1200px) {
+  body.pip-prova-article .pip-prova-menu-panel {
+    left:auto; right:0;
+    width:min(260px, calc((100vw - var(--amplada-text)) / 2 - 40px));
+  }
+}
+
+/* Quarta prova: lectura sense menú contextual; es conserva el codi per revertir-la. */
+body.pip-prova-article .pip-prova-menu { display:none; }
+body.pip-prova-article .pip-prova-titol-fila { display:block; }

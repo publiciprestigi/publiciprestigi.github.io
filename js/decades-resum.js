@@ -103,134 +103,43 @@ function construirGraficDecades(grups, ordre, etiquetes, total) {
   const cont = document.getElementById('grafic-decades');
   if (!cont) return;
 
-  const noms   = ordre.map(d => etiquetes[d]);
-  const counts = ordre.map(d => grups[d].length);
-  const pcts   = ordre.map(d => Math.round(grups[d].length / total * 100));
-  // Colors saturats per defecte, clars al hover (mateixos que les taules)
-  const COLORS_SAT = {
-    '60s':'#8aaec8','70s':'#7aa0be','80s':'#6a92b4','90s':'#5a84aa',
-    '2000s':'#4a76a0','2010s':'#3a6896','2020s':'#2a5a8c'
-  };
-  const colors      = ordre.map(d => COLORS_SAT[d] || '#ccc');
-  // Hover: mateixos colors però amb opacitat reduïda (efecte subtil, no brusc)
-  const hexToRgba = (hex, alpha) => {
-    const r = parseInt(hex.slice(1,3),16);
-    const g = parseInt(hex.slice(3,5),16);
-    const b = parseInt(hex.slice(5,7),16);
-    return `rgba(${r},${g},${b},${alpha})`;
-  };
-  const colorsHover = ordre.map(d => hexToRgba(COLORS_SAT[d] || '#8aaec8', 0.6));
-  const textColors  = ordre.map(d => COLORS_DECADES[d]?.text || '#333');
-
-  cont.innerHTML = `
-    <p class="grafic-decades-titol" style="text-align:center;font-size:.82em;font-weight:700;color:#363737;margin:0 0 14px;font-family:Inter,-apple-system,\'SF Pro Text\',sans-serif">${pipDecT('Distribució del Top 100 per dècada (1965–2025)','Distribución del Top 100 por década (1965–2025)')}</p>
-    <canvas id="grafic-decades-canvas"></canvas>
-    <p class="grafic-nota">${pipDecT(
-      'Nombre de pel·lícules del Top 100 per dècada i percentatge que representen.',
-      'Número de films del Top 100 por década y porcentaje que representan.'
-    )}</p>
-    <p class="grafic-font">${pipDecT(
-      'Font: ICAA. Distribució per dècades: elaboració de Públic i Prestigi.',
-      'Fuente: ICAA. Distribución por décadas: elaboración de Públic i Prestigi.'
-    )}</p>`;
-  const ctx = document.getElementById('grafic-decades-canvas').getContext('2d');
-
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: noms,
-      datasets: [{
-        data: counts,
-        backgroundColor: colors,
-        hoverBackgroundColor: colors,
-        borderWidth: 0,
-      }]
-    },
-    options: {
-      animation: false,
-      responsive: true,
-      maintainAspectRatio: true,
-      aspectRatio: 2.8,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          enabled: false,
-          external: function(context) {
-            let tooltipEl = document.getElementById('tooltip-decades');
-            if (!tooltipEl) {
-              tooltipEl = document.createElement('div');
-              tooltipEl.id = 'tooltip-decades';
-              tooltipEl.style.cssText = `
-                position: absolute; background: rgba(45,45,45,0.95);
-                border: 0; border-radius: 6px;
-                padding: 8px 10px; font-size: 12px; pointer-events: none;
-                font-family: "Inter", -apple-system, "SF Pro Text", sans-serif; color: #fff;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.16); z-index: 100;
-                line-height: 1.4; min-width: 200px;
-              `;
-              document.body.appendChild(tooltipEl);
-            }
-            const { tooltip } = context;
-            if (tooltip.opacity === 0) {
-              tooltipEl.style.opacity = '0';
-              return;
-            }
-            const i = tooltip.dataPoints[0].dataIndex;
-            const d = grups[ordre[i]];
-            const espAcumulats = d.reduce((sum, f) => sum + (f.espectadors || 0), 0);
-            const espText = (espAcumulats / 1e6).toFixed(1).replace('.', ',') + 'M';
-            const lider = d.reduce((a, b) => b.espectadors > a.espectadors ? b : a);
-            tooltipEl.innerHTML = `
-              <div style="font-weight:600;margin-bottom:4px">${etiquetes[ordre[i]]}</div>
-              <div>${pcts[i]}% del Top 100 · ${counts[i]} films</div>
-              <div>${espText} ${pipDecT('espectadors acumulats','espectadores acumulados')}</div>
-              <div style="margin-top:6px;font-size:11px;color:#ccc">
-                ${pipDecT('Líder','Líder')}: <em><strong>${lider.titol}</strong></em> (${lider.any})
-              </div>`;
-            const pos = context.chart.canvas.getBoundingClientRect();
-            tooltipEl.style.opacity = '1';
-            tooltipEl.style.left = pos.left + window.scrollX + tooltip.caretX + 12 + 'px';
-            tooltipEl.style.top = pos.top + window.scrollY + tooltip.caretY - 20 + 'px';
-          }
-        }
-      },
-      scales: {
-        x: {
-          grid: { display: false },
-          ticks: { color: '#555', font: { size: 11 } }
-        },
-        y: {
-          title: { display: false },
-          ticks: {
-            stepSize: 5,
-            color: '#666',
-            font: { size: 11 }
-          },
-          grid: { color: 'rgba(0,0,0,0.06)' },
-          min: 0,
-          max: 50,
-        }
-      }
-    },
-    plugins: [{
-      id: 'pct-labels',
-      afterDatasetsDraw(chart) {
-        const { ctx, scales: { x, y } } = chart;
-        ctx.save();
-        counts.forEach((val, i) => {
-          const xPos = x.getPixelForValue(i);
-          const yPos = y.getPixelForValue(val);
-          ctx.fillStyle = COLORS_DECADES[ordre[i]]?.text || '#333';
-          ctx.textAlign = 'center';
-          ctx.font = 'bold 12px -apple-system, sans-serif';
-          ctx.fillText(`${val} films`, xPos, yPos - 18);
-          ctx.font = '11px -apple-system, sans-serif';
-          ctx.fillText(`${pcts[i]}%`, xPos, yPos - 5);
-        });
-        ctx.restore();
-      }
-    }]
+  const colors = ['#8aaec8','#7aa0be','#6a92b4','#5a84aa','#4a76a0','#3a6896','#2a5a8c'];
+  const dades = ordre.map(d => {
+    const n = grups[d].length;
+    const sum = grups[d].reduce((s,f) => s + f.espectadors, 0);
+    return {n, sum, mean:n ? sum/n : 0};
   });
+  const locale = PIP_DEC_ES ? 'es-ES' : 'ca-ES';
+  const int = n => n.toLocaleString(locale);
+  const millions = (n,p) => (n/1e6).toLocaleString(locale,{minimumFractionDigits:p,maximumFractionDigits:p})+'M';
+  const views = [
+    {key:'films',label:pipDecT('Films','Películas'),value:d=>d.n,format:int,note:pipDecT('Nombre de films del Top 100 per dècada.','Número de películas del Top 100 por década.')},
+    {key:'sum',label:pipDecT('Espectadors acumulats','Espectadores acumulados'),value:d=>d.sum,format:n=>millions(n,1),note:pipDecT('Espectadors acumulats pels films del Top 100 de cada dècada.','Espectadores acumulados por las películas del Top 100 de cada década.')},
+    {key:'mean',label:pipDecT('Mitjana per film','Media por película'),value:d=>d.mean,format:n=>millions(n,2),note:pipDecT('Mitjana d’espectadors per film del Top 100 de cada dècada.','Media de espectadores por película del Top 100 de cada década.')}
+  ];
+  cont.innerHTML = `
+    <p class="grafic-decades-titol" style="text-align:center;font-size:.82em;font-weight:700;color:#363737;margin:0 0 16px;font-family:Inter,-apple-system,'SF Pro Text',sans-serif">${pipDecT('Films, espectadors acumulats i mitjana per film del Top 100 per dècada (1965–2025)','Películas, espectadores acumulados y media por película del Top 100 por década (1965–2025)')}</p>
+    <div class="pip-dec-switch" role="group" aria-label="${pipDecT('Lectura del gràfic','Lectura del gráfico')}">
+      ${views.map((v,i)=>`<button type="button" class="pip-dec-toggle" data-dec-view="${v.key}" aria-pressed="${i===0}">${v.label}</button>`).join('')}
+    </div>
+    <div class="pip-dec-rows" aria-live="polite"></div>
+    <p class="grafic-nota"></p>
+    <p class="grafic-font">${pipDecT('Font: ICAA. Elaboració de Públic i Prestigi.','Fuente: ICAA. Elaboración de Públic i Prestigi.')}</p>`;
+  const rows = cont.querySelector('.pip-dec-rows');
+  const note = cont.querySelector('.grafic-nota');
+  function render(view) {
+    const max = Math.max(1,...dades.map(view.value));
+    rows.innerHTML = dades.map((d,i)=>`
+      <div class="pip-dec-row">
+        <span>${etiquetes[ordre[i]]}</span>
+        <div class="pip-dec-track" aria-hidden="true"><div class="pip-dec-fill" style="width:${100*view.value(d)/max}%;background:${colors[i]}"></div></div>
+        <strong>${view.format(view.value(d))}</strong>
+      </div>`).join('');
+    note.textContent=view.note;
+    cont.querySelectorAll('[data-dec-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.decView===view.key)));
+  }
+  cont.querySelectorAll('[data-dec-view]').forEach(button=>button.addEventListener('click',()=>render(views.find(v=>v.key===button.dataset.decView))));
+  render(views[0]);
 }
 
 window.PiP_resümDecades = construirResumDecades;

@@ -432,14 +432,14 @@ function construirRànquingEspectadors() {
     html += `
       <h2 class="subtitol-festival-ranking" style="margin-top:32px;color:${color}">${festivalLabel(festival)}</h2>
       <p class="festival-mediana">${medianaTxt}</p>
-      <table class="taula-festivals">
+      <table class="taula-festivals pip-cols-prestigi"><colgroup><col style="width:52px"><col><col style="width:24%"><col style="width:50px"><col style="width:65px"><col style="width:115px"></colgroup>
         <thead><tr>
           <th class="col-pos">#</th>
           <th>${pipT('Títol','Título')}</th>
           <th class="col-subtil">${pipT('Direcció','Dirección')}</th>
           <th class="col-center" style="width:50px">${pipT('Premi','Premio')}</th>
-          <th class="col-center" style="width:65px">Top 100</th>
-          <th class="col-num" style="text-align:right">${pipT('Espectadors','Espectadores')} <sup><a href="notes.html#n7">[7]</a></sup></th>
+          <th class="col-center" style="width:65px">T100</th>
+          <th class="col-num" style="text-align:right;white-space:nowrap">${pipT('Espect.','Espect.')} <sup><a href="notes.html#n7">[7]</a></sup></th>
         </tr></thead>
         <tbody>
           ${top10.map((f,i) => fila(f,i)).join('')}
@@ -525,14 +525,14 @@ async function construirRànquingAcademiesEspectadors() {
       return `
         <h2 class="subtitol-festival-ranking" style="margin-top:32px;color:${color}">${nom}</h2>
         <p class="festival-mediana">${mitjanaTxt}</p>
-        <table class="taula-festivals">
+        <table class="taula-festivals pip-cols-prestigi"><colgroup><col style="width:52px"><col><col style="width:24%"><col style="width:50px"><col style="width:65px"><col style="width:115px"></colgroup>
           <thead><tr>
             <th class="col-pos">#</th>
             <th>${pipT('Títol','Título')}</th>
             <th class="col-subtil">${pipT('Direcció','Dirección')}</th>
             <th class="col-center" style="width:50px">${pipT('Premi','Premio')}</th>
-            <th class="col-center" style="width:65px">Top 100</th>
-            <th class="col-num" style="text-align:right">${pipT('Espectadors','Espectadores')} <sup><a href="${PIP_ES ? '../es/notes.html#n7' : 'notes.html#n7'}">[7]</a></sup></th>
+            <th class="col-center" style="width:65px">T100</th>
+            <th class="col-num" style="text-align:right;white-space:nowrap">${pipT('Espect.','Espect.')} <sup><a href="${PIP_ES ? '../es/notes.html#n7' : 'notes.html#n7'}">[7]</a></sup></th>
           </tr></thead>
           <tbody>
             ${top10.map((f,i) => fila(f,i)).join('')}
@@ -906,7 +906,7 @@ async function construirRànquingDirectors() {
         <th class="col-center" style="color:${FC['Cannes']}">Cannes</th>
         <th class="col-center" style="color:${FC['Venècia']}">${festivalLabel('Venècia')}</th>
         <th class="col-center" style="color:${FC['Berlín']}">Berlín</th>
-        <th class="col-center" style="color:${FC['Sant Sebastià']}">${festivalLabel('Sant Sebastià')}</th>
+        <th class="col-center" style="color:${FC['Sant Sebastià']}">${pipT('S. Sebastià','S. Sebastián')}</th>
         <th class="col-center">Films</th>
       </tr></thead>
       <tbody>${top25.map((d,i) => fila25(d,i)).join('')}</tbody>

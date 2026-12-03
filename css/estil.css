@@ -458,7 +458,7 @@ body.cap-hidden .sidebar {
   background: color-mix(in srgb, var(--color-fons) 97%, transparent); z-index: 200;
   display: flex; align-items: flex-start; justify-content: center; padding-top: 80px;
 }
-.buscador-interior { width: 100%; max-width: 640px; padding: 0 24px; position: relative; max-height: 85vh; overflow-y: auto; }
+.buscador-interior { width: 100%; max-width: 680px; padding: 0 24px; position: relative; max-height: 85vh; overflow-y: auto; }
 #buscador-input {
   width: 100%; font-family: var(--font-principal); font-size: 1.25rem;
   border: none; border-bottom: 2px solid var(--color-text);
@@ -477,12 +477,12 @@ body.cap-hidden .sidebar {
   transition: padding .1s;
   cursor: pointer;
 }
-.buscador-resultat:hover { background: #f7f7f7; padding-left: 8px; }
+.buscador-resultat:hover { background: #f7f7f7; }
+.buscador-resultat:hover .buscador-badge { text-decoration: underline; text-underline-offset: 3px; }
 .buscador-badge {
-  font-size: 0.68rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  line-height: 1.4;
   margin-bottom: 3px;
 }
 .buscador-resultat-titol {
@@ -493,7 +493,7 @@ body.cap-hidden .sidebar {
 }
 .buscador-resultat-sub {
   font-size: 0.82rem;
-  color: var(--color-text-suau);
+  color: #555;
   line-height: 1.4;
 }
 .buscador-buit {
@@ -523,9 +523,9 @@ body.cap-hidden .sidebar {
 /* ============================================================
    PÀGINES ESTÀTIQUES (Notes, Sobre, Legal)
    ============================================================ */
-.part-capcalera { max-width: var(--amplada-text); margin: 0 auto 48px; padding-bottom: 32px; border-bottom: 1px solid var(--color-linia); }
-.part-capcalera h1 { font-size: 1.7rem; }
-.part-subtitol { font-size: 0.95rem; color: #888; margin-top: 6px; margin-bottom: 0; line-height: 1.55; }
+.part-capcalera { max-width: var(--amplada-text); margin: 0 auto 36px; }
+.part-capcalera h1 { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+.part-subtitol { font-size: 1rem; color: var(--color-text-suau); margin-top: 12px; margin-bottom: 0; line-height: var(--interlineat); }
 
 /* ── Pàgina de versions ── */
 .versio-item {
@@ -1407,10 +1407,11 @@ body.part-ii .titol-sticky-sup { color: #9B2335; }
 
   /* ── Part capcalera (notes, legal, versions, sobre) ── */
   .part-capcalera {
-    padding: 24px 0 16px;
+    padding: 0;
+    margin-bottom: 28px;
   }
   .part-capcalera h1 {
-    font-size: 1.4rem;
+    font-size: 1.7rem;
   }
 
   /* ── Buscador overlay ── */
@@ -1799,3 +1800,20 @@ body.part-ii {
     mask-image:none;
   }
 }
+
+/* Avís legal (CA/ES): jerarquia dels subtítols com als capítols. */
+.part-capcalera + .contingut-text.seccio > h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 32px;
+  margin-bottom: 13px;
+}
+
+/* Retorn a dalt de les pàgines complementàries. */
+.pip-complement-pujar { display:block; margin:0 auto 16px; padding:8px 0; min-width:44px; min-height:44px; border:0; background:none; color:#aaaaaa; font-family:var(--font-principal); font-size:1.2rem; font-weight:400; line-height:1.4; cursor:pointer; }
+.pip-complement-pujar:hover { color:var(--color-text); }
+
+/* Icona comuna de retorn a dalt: traç fi i color del text. */
+body .nav-seccions .pip-nav-pujar, body .pip-complement-pujar { color:var(--color-text); }
+body .nav-seccions .pip-nav-pujar svg, body .pip-complement-pujar svg { display:block; width:30px; height:30px; margin:auto; }
+body .nav-seccions .pip-nav-pujar:hover, body .pip-complement-pujar:hover { opacity:.65; text-decoration:none; }
