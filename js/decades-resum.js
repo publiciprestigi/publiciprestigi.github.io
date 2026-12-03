@@ -124,7 +124,7 @@ function construirGraficDecades(grups, ordre, etiquetes, total) {
     </div>
     <div class="pip-dec-rows" aria-live="polite"></div>
     <p class="grafic-nota"></p>
-    <p class="grafic-font">${pipDecT('Font: ICAA. Elaboració de Públic i Prestigi.','Fuente: ICAA. Elaboración de Públic i Prestigi.')}</p>`;
+    <p class="grafic-font">${pipDecT('Font: ICAA.','Fuente: ICAA.')}</p>`;
   const rows = cont.querySelector('.pip-dec-rows');
   const note = cont.querySelector('.grafic-nota');
   function render(view) {
