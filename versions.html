@@ -37,21 +37,21 @@
     }
     /* Cada tram connecta dos punts consecutius. Sense prolongacions
        abans de la v2 ni després del cercle de la v0. */
-    .versio-item:not(:last-child)::before {
+    .versio-item:not(:last-child):not(:has(+ .edicio-grup))::before {
       content: '';
       position: absolute;
       left: -27px;
       top: 14px;
-      bottom: -34px;
+      bottom: -28px;
       width: 1px;
       background: #d9d9d9;
     }
 
     .versio-item {
       position: relative;
-      padding: 0 0 52px;
-      margin: 0 0 20px;
-      border-bottom: 1px solid #ececec;
+      padding: 0 0 36px;
+      margin: 0 0 14px;
+      border-bottom: none;
     }
     .versio-item:last-child {
       padding-bottom: 0;
@@ -92,10 +92,10 @@
       display: block;
       padding-top: 4px;
       margin: 0 0 18px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       line-height: 1.3;
       color: #999;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
     .versio-cap {
@@ -111,10 +111,26 @@
       font-weight: 600;
       color: var(--color-text);
     }
-    .versio-edicio {
-      font-size: 0.82rem;
-      font-weight: 400;
-      color: #888;
+    .contingut-text .edicio-grup {
+      position: relative;
+      margin: 0 0 0 -34px;
+      padding: 0 0 14px;
+      font-size: 0.72rem;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #999;
+    }
+    .contingut-text .edicio-grup:not(:first-child) {
+      border-top: 2px solid var(--color-linia);
+      margin-top: 0;
+      padding-top: 48px;
+    }
+    .versio-item:has(+ .edicio-grup) {
+      padding-bottom: 56px;
+      margin-bottom: 0;
+      border-bottom: none;
     }
     .versio-etiqueta {
       display: inline-block;
@@ -172,7 +188,7 @@
         line-height: 1.68;
       }
       .versions-cronologia { padding-left: 28px; }
-      .versio-item:not(:last-child)::before { left: -22px; bottom: -30px; }
+      .versio-item:not(:last-child):not(:has(+ .edicio-grup))::before { left: -22px; bottom: -26px; }
       .versio-punt {
         left: -28px;
         width: 13px;
@@ -180,13 +196,15 @@
         top: 8px;
       }
       .versio-item {
-        padding-bottom: 44px;
-        margin-bottom: 16px;
+        padding-bottom: 30px;
+        margin-bottom: 12px;
       }
       .versio-cap { gap: 7px; }
       .versio-num { font-size: 1.04rem; }
-      .versio-edicio { font-size: 0.8rem; }
       .versio-resum { font-size: 0.94rem; }
+      .contingut-text .edicio-grup { margin-left: -28px; padding-bottom: 14px; }
+      .contingut-text .edicio-grup:not(:first-child) { padding-top: 48px; }
+      .versio-item:has(+ .edicio-grup) { padding-bottom: 56px; margin-bottom: 0; }
     }
   </style>
 
@@ -244,42 +262,41 @@
 
     <div class="part-capcalera">
       <h1>Versions</h1>
-      <p class="part-subtitol">Cronologia de les edicions, actualitzacions i ampliacions de l’estudi.</p>
+      <p class="part-subtitol">Cronologia de les edicions, actualitzacions i ampliacions.</p>
     </div>
 
     <div class="contingut-text">
       <div class="versions-cronologia" aria-label="Cronologia de versions, de les més recents a les més antigues">
+        <h2 class="edicio-grup">Edició 1965–2026</h2>
         <article class="versio-item futura" id="v2">
           <span class="versio-punt" aria-hidden="true"></span>
           <span class="versio-data">Primavera de 2027</span>
           <div class="versio-cap">
-            <span class="versio-num">Versió 2</span>
-            <span class="versio-edicio">· Edició 1965–2026</span>
+            <span class="versio-num">v2</span>
             <span class="versio-etiqueta etiqueta-anual">Prevista</span>
           </div>
           <p class="versio-resum">Segona edició de l’estudi, amb la incorporació de les dades de 2026 i l’actualització dels rànquings, gràfics i textos que se’n derivin.</p>
         </article>
 
+        <h2 class="edicio-grup">Edició 1965–2025</h2>
         <article class="versio-item futura" id="v1-3">
           <span class="versio-punt" aria-hidden="true"></span>
           <span class="versio-data">Hivern 2026–2027</span>
           <div class="versio-cap">
-            <span class="versio-num">Versió 1.3</span>
-            <span class="versio-edicio">· Edició 1965–2025</span>
+            <span class="versio-num">v1.3</span>
             <span class="versio-etiqueta etiqueta-anual">En desenvolupament</span>
           </div>
-          <p class="versio-resum">Nou capítol a la Part III, «El relleu femení», dedicat a l’evolució de la presència de les directores, i incorporació de la descàrrega de l’estudi en format PDF.</p>
+          <p class="versio-resum">Incorpora el capítol «El relleu femení» a la Part III, la nova pàgina «Dades obertes» i la descàrrega de l’estudi en PDF.</p>
         </article>
 
         <article class="versio-item actual" id="v1-2">
           <span class="versio-punt" aria-hidden="true"></span>
           <span class="versio-data">1 de novembre de 2026</span>
           <div class="versio-cap">
-            <span class="versio-num">Versió 1.2</span>
-            <span class="versio-edicio">· Edició 1965–2025</span>
+            <span class="versio-num">v1.2</span>
             <span class="versio-etiqueta etiqueta-actual">Actual</span>
           </div>
-          <p class="versio-resum">Amplia el mapa del prestigi de la Part II amb la incorporació dels Oscar i els European Film Awards. Afegeix «Buñuel i el segon mercat» a la Part III i revisa bona part dels continguts, amb millores en el disseny i la visualització de dades.</p>
+          <p class="versio-resum">Incorpora les dades dels Oscar i els European Film Awards a la Part II i el capítol «Buñuel i el segon mercat» a la Part III. Es revisa bona part dels continguts, amb millores en disseny i visualització de dades.</p>
           <div class="versio-accions">
             <a href="/">Obrir versió →</a>
             <a href="https://publiciprestigi.substack.com/p/v12" target="_blank" rel="noopener">Llegir l’actualització ↗</a>
@@ -290,11 +307,10 @@
           <span class="versio-punt" aria-hidden="true"></span>
           <span class="versio-data">18 de juliol de 2026</span>
           <div class="versio-cap">
-            <span class="versio-num">Versió 1.1</span>
-            <span class="versio-edicio">· Edició 1965–2025</span>
+            <span class="versio-num">v1.1</span>
             <span class="versio-etiqueta etiqueta-anterior">Anterior</span>
           </div>
-          <p class="versio-resum">Incorpora «El mapa del cànon» a la Part III i introdueix ajustos de dades, textos i disseny. L’estudi també es publica en castellà.</p>
+          <p class="versio-resum">Incorpora «El mapa del cànon» a la Part III i introdueix ajustos de dades i textos. L’estudi es publica també en castellà.</p>
           <div class="versio-accions">
             <a href="/v1.1/">Obrir versió →</a>
             <a href="https://publiciprestigi.substack.com/p/v11-esp" target="_blank" rel="noopener">Llegir l’actualització ↗</a>
@@ -305,11 +321,10 @@
           <span class="versio-punt" aria-hidden="true"></span>
           <span class="versio-data">23 de juny de 2026</span>
           <div class="versio-cap">
-            <span class="versio-num">Versió 1</span>
-            <span class="versio-edicio">· Edició 1965–2025</span>
+            <span class="versio-num">v1</span>
             <span class="versio-etiqueta etiqueta-anterior">Anterior</span>
           </div>
-          <p class="versio-resum">Primera edició pública de Públic i Prestigi, en català, amb les tres parts de l’estudi i el primer corpus de dades, mètriques i anàlisis.</p>
+          <p class="versio-resum">Primera edició pública de Públic i Prestigi, només en català, estructurada en tres parts i amb el corpus inicial de dades, mètriques i anàlisis.</p>
           <div class="versio-accions">
             <a href="/v1/">Obrir versió →</a>
             <a href="https://publiciprestigi.substack.com/p/v1" target="_blank" rel="noopener">Llegir el llançament ↗</a>
@@ -320,7 +335,7 @@
           <span class="versio-punt" aria-hidden="true"></span>
           <span class="versio-data">24 de març de 2026</span>
           <div class="versio-cap">
-            <span class="versio-num">Versió 0</span>
+            <span class="versio-num">v0</span>
           </div>
           <p class="versio-resum">Primera versió compartida de l’estudi, abans de la seva adaptació al format web.</p>
         </article>
