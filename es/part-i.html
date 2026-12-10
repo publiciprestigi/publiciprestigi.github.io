@@ -66,6 +66,17 @@ body.pip-en-portada .nav-seccions { display: none; }
 #seccio-metriques > .text-md-comentari { border-top:none; padding-top:0; margin-top:16px; }
 #seccio-metriques .pip-rankcomp-titol h2, #seccio-metriques .pip-rankcomp-titol h3 { font-size:1.15rem; font-weight:700; line-height:1.25; margin:0; padding:0; border-bottom:none; }
 </style>
+<style id="pip-top100">
+#grafic-top100 .pip-top100-titol {font-size:.82em;font-weight:700;color:#363737;text-align:center;margin:0 0 16px}
+#grafic-top100 .pip-top100-llegenda {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px;font:400 11px Inter,-apple-system,sans-serif;color:#555;margin:0 0 15px}
+#grafic-top100 .pip-top100-llegenda span {display:inline-flex;align-items:center;gap:5px}
+#grafic-top100 .pip-top100-llegenda i {display:inline-block;width:11px;height:10px}
+#grafic-top100 .pip-top100-canvas {position:relative;height:290px;width:100%}
+#grafic-top100 .grafic-font {font-size:12px;color:#888;text-align:center;font-style:normal;margin:14px auto 0}
+#grafic-top100 .pip-top100-tooltip {position:absolute;pointer-events:none;z-index:2;background:rgba(45,45,45,.95);color:#fff;font:400 12px/1.5 Inter,-apple-system,sans-serif;border-radius:6px;padding:8px 10px;max-width:calc(100% - 12px);box-sizing:border-box}
+#grafic-top100 .pip-top100-tooltip[hidden] {display:none}
+@media(max-width:600px){#grafic-top100 .pip-top100-canvas{height:240px}#grafic-top100 .pip-top100-llegenda{gap:7px 10px}}
+</style>
 </head>
 <body class="amb-sidebar part-i pip-editorial">
 <!-- ── Capçalera CA ── -->
@@ -202,12 +213,14 @@ body.pip-en-portada .nav-seccions { display: none; }
 </div>
 <!-- MODEL C: intro Markdown + taula del JS + comentari Markdown -->
 <div class="seccio-contingut" id="seccio-espectadors">
-<div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/ranking-espectadors"></div>
+<div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/ranking-espectadors" data-text-versio="20261210h"></div>
+<div id="grafic-top100"></div>
+<div class="text-md" data-bloc="taula-intro" data-text="part-i/ranking-espectadors" data-text-versio="20261210h"></div>
 <div id="taula-espectadors"></div>
-<div class="text-md text-md-comentari" data-bloc="comentari" data-text="part-i/ranking-espectadors"></div>
+<div class="text-md text-md-comentari" data-bloc="comentari" data-text="part-i/ranking-espectadors" data-text-versio="20261210h"></div>
 </div>
 <div class="seccio-contingut" id="seccio-metriques">
-<div class="text-md text-md-intro"><p>Releemos el Top 100 histórico de espectadores absolutos a través de tres métricas que sitúan el éxito de público en relación con la población, la dimensión del mercado cinematográfico y sus transformaciones a lo largo del tiempo.</p></div>
+<div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/ranking-metriques" data-text-versio="20261210d"></div>
 <h2 class="subtitol-festival-ranking" id="penetracio">Por penetración demográfica</h2>
 <div class="text-md text-md-intro" data-bloc="intro" data-text="part-i/ranking-penetracio"></div>
 <div id="taula-penetracio"></div>
@@ -522,10 +535,10 @@ body.pip-en-portada .nav-seccions { display: none; }
 <script src="../js/scroll-header.js"></script>
 <script src="../js/buscador.js"></script>
 <script src="../js/scroll-fade.js"></script>
-<script src="../js/textos.js"></script>
+<script src="../js/textos.js?v=20261210md"></script>
 <script src="../js/mercat.js?v=20261203titols"></script>
 <script src="../js/decades-resum.js?v=20261203titols"></script>
-<script src="../js/part-i.js?v=20261130capcaleres2"></script>
+<script src="../js/part-i.js?v=20261210top100f"></script>
 <script src="../js/notes-tooltip.js"></script>
 <!-- ── Drawer mòbil ── -->
 <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
