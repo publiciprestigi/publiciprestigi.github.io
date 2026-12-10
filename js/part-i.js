@@ -20,6 +20,7 @@ async function carregarFilms() {
     filmsData = await r.json();
     construirTaulesDècades();
     construirRànquings();
+    construirGraficTop100();
     if (window.PiP_aplicaFade) window.PiP_aplicaFade();
   } catch(e) { console.error('Error:', e); }
 }
@@ -494,3 +495,43 @@ function construirRànquings() {
 
 document.addEventListener('DOMContentLoaded', carregarFilms);
 
+function construirGraficTop100() {
+  const cont = document.getElementById('grafic-top100');
+  if (!cont || typeof Chart === 'undefined') return;
+  const films = filmsData.filter(f => f.in_top100 && f.espectadors != null).sort((a,b) => b.espectadors-a.espectadors);
+  if (films.length !== 100) return;
+  const paleta = {'60s':'#8aaec8','70s':'#7aa0be','80s':'#6a92b4','90s':'#5a84aa','2000s':'#4a76a0','2010s':'#3a6896','2020s':'#2a5a8c'};
+  const colors = films.map(f => paleta[f.decada]);
+  const titol = pipT('El Top 100 històric per volum d’espectadors i dècada (1965–2025)','El Top 100 histórico por volumen de espectadores y década (1965–2025)');
+  cont.innerHTML = '<div class="grafic-wrap pip-top100-wrap"><p class="pip-top100-titol">'+titol+'</p>'+
+    '<div class="pip-top100-llegenda" aria-label="'+pipT('Dècades','Décadas')+'">'+Object.entries(paleta).map(([d,c])=>'<span><i style="background:'+c+'"></i>'+d+'</span>').join('')+'</div>'+
+    '<div class="pip-top100-canvas"><canvas role="img" aria-label="'+titol+'"></canvas><div class="pip-top100-tooltip" hidden></div></div>'+
+    '</div>';
+  const canvas = cont.querySelector('canvas'), tooltip = cont.querySelector('.pip-top100-tooltip');
+  const locale = PIP_ES ? 'es-ES' : 'ca-ES';
+  const format = n => n.toLocaleString(locale);
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const chart = new Chart(canvas, {
+    type:'bar',
+    data:{labels:films.map((f,i)=>String(i+1)),datasets:[{data:films.map(f=>f.espectadors/1e6),backgroundColor:colors,hoverBackgroundColor:colors,borderWidth:0,hoverBorderWidth:0,categoryPercentage:1,barPercentage:.82}]},
+    options:{
+      responsive:true,maintainAspectRatio:false,animation:false,
+      interaction:{mode:'index',axis:'x',intersect:false},
+      font:{family:'Inter, -apple-system, sans-serif',size:11},
+      plugins:{legend:{display:false},tooltip:{enabled:false,external:({chart,tooltip:t})=>{
+        if (!t.opacity || !t.dataPoints?.length) {tooltip.hidden=true;return;}
+        const i=t.dataPoints[0].dataIndex,f=films[i];
+        tooltip.innerHTML='<strong><em>'+esc(f.titol)+'</em></strong> ('+f.any+')<br>#'+(i+1)+' · '+esc(f.director)+'<br>'+format(f.espectadors)+' '+pipT('espectadors','espectadores');
+        tooltip.hidden=false;
+        const w=tooltip.offsetWidth,h=tooltip.offsetHeight;
+        tooltip.style.left=Math.max(0,Math.min(canvas.clientWidth-w,t.caretX+10))+'px';
+        tooltip.style.top=Math.max(0,Math.min(canvas.clientHeight-h,t.caretY-h-8))+'px';
+      }}},
+      scales:{
+        x:{grid:{display:false},border:{color:'#ddd'},ticks:{autoSkip:false,color:'#777',font:{size:11},maxRotation:0,callback:(v,i)=>[0,24,49,74,99].includes(i)?'#'+(i+1):''}},
+        y:{beginAtZero:true,max:10,ticks:{stepSize:2,color:'#777',font:{size:11}},grid:{color:'#eee'},border:{display:false},title:{display:true,text:pipT('Espectadors (M)','Espectadores (M)'),color:'#666',font:{size:12}}}
+      }
+    }
+  });
+  canvas.addEventListener('mouseleave',()=>{tooltip.hidden=true});
+}
