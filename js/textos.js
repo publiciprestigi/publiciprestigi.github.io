@@ -36,7 +36,7 @@
   }
 
   async function renderitza(div) {
-    const ruta = 'textos/' + div.dataset.text + '.md';
+    const ruta = 'textos/' + div.dataset.text + '.md' + (div.dataset.textVersio ? '?v=' + encodeURIComponent(div.dataset.textVersio) : '');
     const bloc = div.dataset.bloc || null;
 
     const md = await carregaFitxer(ruta);
