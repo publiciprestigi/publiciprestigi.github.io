@@ -1,7 +1,11 @@
 <!-- intro -->
-¿Qué películas han vendido más entradas a lo largo de estos sesenta años? Este ranking presenta las cifras absolutas de espectadores, sin ajustarlas a la población ni al tamaño del mercado de cada época. Veamos primero el Top 10, con la opción de desplegar el ranking completo.
+¿Qué películas han vendido más entradas a lo largo de estos sesenta años? El gráfico siguiente representa las 100 películas con más espectadores y permite observar tanto las diferencias de volumen de público como su distribución por décadas.
 
 <!-- /intro -->
+
+<!-- taula-intro -->
+Veamos ahora el Top 10, con la opción de desplegar a continuación el ranking completo.
+<!-- /taula-intro -->
 
 <!-- comentari -->
 - *8 apellidos vascos* (9,4M) sigue siendo un fenómeno difícil de igualar. Ninguna otra película española se le ha acercado, con *Los otros* (6,4M) a una distancia extraordinaria. La combinación fue casi irrepetible: humor identitario en el momento justo, impulso televisivo, vocación de acontecimiento popular y un boca a boca masivo que la convirtió en conversación social.
